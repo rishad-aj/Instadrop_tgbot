@@ -13,7 +13,7 @@
 <br/><br/>
 
 <a href="https://t.me/Instadrop_tgbot?start=start">
-  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=900&color=2563EB&center=true&vCenter=true&width=620&height=45&lines=Free+Instagram+media+downloader;No+ads+%C2%B7+No+login+%C2%B7+No+limits;Posts+%C2%B7+Reels+%C2%B7+Stories+%C2%B7+Highlights;Speaks+9+languages" alt="typing" />
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=600&size=22&pause=900&color=2563EB&center=true&vCenter=true&width=620&height=45&lines=Free+Instagram+media+downloader;No+ads+%C2%B7+No+login+%C2%B7+No+limits;Posts+%C2%B7+Reels+%C2%B7+Stories+%C2%B7+Highlights;Speaks+12+languages" alt="typing" />
 </a>
 
 <br/>
@@ -23,7 +23,7 @@
 </a>
 <img src="https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
 <img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
-<img src="https://img.shields.io/badge/Languages-9-2563EB?style=for-the-badge&logo=googletranslate&logoColor=white" alt="9 languages" />
+<img src="https://img.shields.io/badge/Languages-12-2563EB?style=for-the-badge&logo=googletranslate&logoColor=white" alt="12 languages" />
 <img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge&logo=opensourceinitiative&logoColor=white" alt="MIT" />
 
 <br/><br/>
@@ -106,7 +106,7 @@ Paste an Instagram link into the chat — the bot sends the media back. That's i
 **<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Travel%20and%20Places/Compass.webp" width="20" valign="middle" alt="" /> Languages**
 
 <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20United%20Kingdom.webp" width="18" valign="middle" alt="" /> English · <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20Russia.webp" width="18" valign="middle" alt="" /> Русский · <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20Uzbekistan.webp" width="18" valign="middle" alt="" /> O‘zbek · <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20Indonesia.webp" width="18" valign="middle" alt="" /> Bahasa Indonesia ·
-<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20Saudi%20Arabia.webp" width="18" valign="middle" alt="" /> العربية · <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20Ukraine.webp" width="18" valign="middle" alt="" /> Українська · 🇮🇷 فارسی · 🇹🇷 Türkçe · <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20India.webp" width="18" valign="middle" alt="" /> हिन्दी
+<img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20Saudi%20Arabia.webp" width="18" valign="middle" alt="" /> العربية · <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20Ukraine.webp" width="18" valign="middle" alt="" /> Українська · 🇮🇷 فارسی · 🇹🇷 Türkçe · <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Flags/Flag%20India.webp" width="18" valign="middle" alt="" /> हिन्दी · 🇪🇸 Español · 🇧🇷 Português · 🇫🇷 Français
 
 </td>
 </tr>
@@ -250,9 +250,9 @@ The entire bot lives in a single file, **`bot.js`**, organised into sections:
 2. Add the code to every key in the `TEXT` table (fallback is English — `t()` returns
    `TEXT[key].en` when a translation is missing).
 3. Add a button to `languageKeyboard()` with `callback_data: "lang:<code>"`.
-4. Map the user's Telegram `language_code` in `automaticLanguageMap` (in the webhook
-   handler) so it's auto-detected.
-5. Inline per-field label maps inside `formatDetails()` may also need the new code.
+4. Map the user's Telegram `language_code` in `AUTO_LANGUAGE_MAP` and add its
+   locale to `LOCALE_MAP` so it's auto-detected and formatted properly.
+5. Add the code to every key in `LABELS` for localized media detail labels.
 
 ---
 

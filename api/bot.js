@@ -91,31 +91,121 @@ const TEXT = {
   languageChanged: {
     en: "✅ Language changed to <b>English</b>.",
     ru: "✅ Язык изменён на <b>русский</b>.",
-    uz: "✅ Til <b>O‘zbek</b> tiliga o‘zgartirildi.",
+    uz: "✅ Til <b>o‘zbek tiliga</b> o‘zgartirildi.",
     id: "✅ Bahasa diubah ke <b>Bahasa Indonesia</b>.",
     ar: "✅ تم تغيير اللغة إلى <b>العربية</b>.",
     uk: "✅ Мову змінено на <b>українську</b>.",
     fa: "✅ زبان به <b>فارسی</b> تغییر کرد.",
     tr: "✅ Dil <b>Türkçe</b> olarak değiştirildi.",
-    hi: "✅ भाषा <b>हिन्दी</b> में बदल दी गई है।",
+    hi: "✅ भाषा बदलकर <b>हिन्दी</b> कर दी गई है।",
     es: "✅ Idioma cambiado a <b>español</b>.",
     pt: "✅ Idioma alterado para <b>português</b>.",
     fr: "✅ Langue changée en <b>français</b>."
   },
 
+  invalidLanguage: {
+    en: "Invalid language.",
+    ru: "Неверный язык.",
+    uz: "Noto‘g‘ri til.",
+    id: "Bahasa tidak valid.",
+    ar: "لغة غير صالحة.",
+    uk: "Неправильна мова.",
+    fa: "زبان نامعتبر است.",
+    tr: "Geçersiz dil.",
+    hi: "अमान्य भाषा।",
+    es: "Idioma no válido.",
+    pt: "Idioma inválido.",
+    fr: "Langue non valide."
+  },
+
+  openWebsite: {
+    en: "🌐 Open instadrop",
+    ru: "🌐 Открыть instadrop",
+    uz: "🌐 instadrop'ni ochish",
+    id: "🌐 Buka instadrop",
+    ar: "🌐 فتح instadrop",
+    uk: "🌐 Відкрити instadrop",
+    fa: "🌐 باز کردن instadrop",
+    tr: "🌐 instadrop'u Aç",
+    hi: "🌐 instadrop खोलें",
+    es: "🌐 Abrir instadrop",
+    pt: "🌐 Abrir instadrop",
+    fr: "🌐 Ouvrir instadrop"
+  },
+
+  btnCoverPhoto: {
+    en: "🖼️ Cover Photo",
+    ru: "🖼️ Обложка",
+    uz: "🖼️ Muqova rasmi",
+    id: "🖼️ Foto Sampul",
+    ar: "🖼️ صورة الغلاف",
+    uk: "🖼️ Обкладинка",
+    fa: "🖼️ تصویر کاور",
+    tr: "🖼️ Kapak Fotoğrafı",
+    hi: "🖼️ कवर फोटो",
+    es: "🖼️ Foto de portada",
+    pt: "🖼️ Foto de capa",
+    fr: "🖼️ Photo de couverture"
+  },
+
+  btnProfilePic: {
+    en: "👤 Profile Pic",
+    ru: "👤 Фото профиля",
+    uz: "👤 Profil rasmi",
+    id: "👤 Foto Profil",
+    ar: "👤 صورة الملف الشخصي",
+    uk: "👤 Фото профілю",
+    fa: "👤 عکس پروفایل",
+    tr: "👤 Profil Fotoğrafı",
+    hi: "👤 प्रोफ़ाइल फोटो",
+    es: "👤 Foto de perfil",
+    pt: "👤 Foto de perfil",
+    fr: "👤 Photo de profil"
+  },
+
+  btnGetDetails: {
+    en: "📋 Get Details",
+    ru: "📋 Подробнее",
+    uz: "📋 Batafsil",
+    id: "📋 Lihat Detail",
+    ar: "📋 عرض التفاصيل",
+    uk: "📋 Детальніше",
+    fa: "📋 جزئیات بیشتر",
+    tr: "📋 Detayları Gör",
+    hi: "📋 विवरण देखें",
+    es: "📋 Ver detalles",
+    pt: "📋 Ver detalhes",
+    fr: "📋 Voir les détails"
+  },
+
+  downloadFailed: {
+    en: "The download could not be completed. The post might be private, deleted, or rate-limited.",
+    ru: "Не удалось завершить загрузку. Пост может быть приватным, удалённым или временно ограничен.",
+    uz: "Yuklab olishni yakunlab bo‘lmadi. Post yopiq, o‘chirilgan yoki vaqtincha cheklangan bo‘lishi mumkin.",
+    id: "Unduhan tidak dapat diselesaikan. Postingan mungkin bersifat privat, telah dihapus, atau terkena batas permintaan.",
+    ar: "تعذر إكمال التحميل. قد يكون المنشور خاصًا أو محذوفًا أو تم تقييده مؤقتًا.",
+    uk: "Не вдалося завершити завантаження. Допис може бути приватним, видаленим або тимчасово обмеженим.",
+    fa: "دانلود انجام نشد. ممکن است پست خصوصی یا حذف شده باشد، یا محدودیت موقت اعمال شده باشد.",
+    tr: "İndirme tamamlanamadı. Gönderi gizli, silinmiş veya geçici olarak sınırlandırılmış olabilir.",
+    hi: "डाउनलोड पूरा नहीं हो सका। पोस्ट प्राइवेट, डिलीट या अस्थायी रूप से सीमित हो सकती है।",
+    es: "No se pudo completar la descarga. Es posible que la publicación sea privada, se haya eliminado o tenga un límite temporal.",
+    pt: "Não foi possível concluir o download. A publicação pode ser privada, ter sido excluída ou estar temporariamente limitada.",
+    fr: "Le téléchargement n'a pas pu être effectué. La publication est peut-être privée, supprimée ou temporairement limitée."
+  },
+
   privacyPolicy: {
     en: "🔒 <b>Privacy Policy</b>\n\nYour privacy matters to us. This bot only processes the Instagram links you send, and only to download the media you request.\n\n<b>🙅 What we don't collect</b>\n• Your phone number\n• Your email address\n• Your IP address\n• Your name, contacts, or any other personal data\n\n<b>🗂️ Your links</b>\nWe don't store the links you share. They are used only to fetch the media you requested and are not kept afterwards.\n\n<b>💸 Selling your info</b>\nWe don't sell or share your information — because there is nothing to sell or share.\n\n<b>🔗 Third-party services</b>\nMedia is fetched through our download service. Instagram's own terms apply to the content you download.\n\nℹ️ By using this bot, you agree to this privacy policy.",
-    ru: "🔒 <b>Политика конфиденциальности</b>\n\nМы заботимся о вашей конфиденциальности. Этот бот обрабатывает только ссылки Instagram, которые вы отправляете, и только для скачивания запрошенных медиа.\n\n<b>🙅 Что мы не собираем</b>\n• Ваш номер телефона\n• Ваш адрес электронной почты\n• Ваш IP-адрес\n• Ваше имя, контакты и любые другие личные данные\n\n<b>🗂️ Ваши ссылки</b>\nМы не храним ссылки, которыми вы делитесь. Они используются только для загрузки запрошенных медиа и после этого не сохраняются.\n\n<b>💸 Продажа ваших данных</b>\nМы не продаём и не передаём вашу информацию — её просто нет, нечего продавать или передавать.\n\n<b>🔗 Сторонние сервисы</b>\nМедиа загружается через наш сервис загрузки. На скачиваемый контент распространяются условия самого Instagram.\n\nℹ️ Используя этого бота, вы соглашаетесь с данной политикой конфиденциальности.",
-    uz: "🔒 <b>Maxfiylik siyosati</b>\n\nBiz sizning maxfiyligingizga g‘amxo‘rmiz. Bu bot faqat siz yuborgan Instagram havolalarini qayta ishlaydi va faqat so‘ralgan mediani yuklab olish uchun.\n\n<b>🙅 Biz nimani yig‘maymiz</b>\n• Telefon raqamingizni\n• Elektron pochta manzilingizni\n• IP manzilingizni\n• Ismingiz, kontaktlaringiz va boshqa shaxsiy ma’lumotlaringizni\n\n<b>🗂️ Havolalaringiz</b>\nSiz ulashgan havolalarni saqlamaymiz. Ular faqat so‘ralgan mediani olish uchun ishlatiladi va keyin saqlanmaydi.\n\n<b>💸 Ma’lumotlaringizni sotish</b>\nMa’lumotlaringizni sotmaymiz yoki ulashmaymiz — chunki sotadigan yoki ulashadigan hech narsa yo‘q.\n\n<b>🔗 Uchinchi tomon xizmatlari</b>\nMedia bizning yuklab olish xizmatimiz orqali olinadi. Yuklab olingan kontentga Instagram shartlari tatbiq etiladi.\n\nℹ️ Bu botdan foydalanib, siz ushbu maxfiylik siyosatiga rozilik bildirasiz.",
+    ru: "🔒 <b>Политика конфиденциальности</b>\n\nМы заботимся о вашей конфиденциальности. Этот бот обрабатывает только ссылки Instagram, которые вы отправляете, и только для скачивания запрошенных медиа.\n\n<b>🙅 Что мы не собираем</b>\n• Ваш номер телефона\n• Ваш адрес электронной почты\n• Ваш IP-адрес\n• Ваше имя, контакты и любые другие личные данные\n\n<b>🗂️ Ваши ссылки</b>\nМы не храним ссылки, которыми вы делитесь. Они используются только для загрузки запрошенных медиа и после этого не сохраняются.\n\n<b>💸 Продажа ваших данных</b>\nМы не продаём и не передаём вашу информацию — потому что нам просто нечего продавать или передавать.\n\n<b>🔗 Сторонние сервисы</b>\nМедиа загружаются через наш сервис загрузки. На скачиваемый контент распространяются условия самого Instagram.\n\nℹ️ Используя этого бота, вы соглашаетесь с данной политикой конфиденциальности.",
+    uz: "🔒 <b>Maxfiylik siyosati</b>\n\nSizning maxfiyligingiz biz uchun muhim. Bu bot siz yuborgan Instagram havolalarini faqat so‘ralgan mediani yuklab olish uchun qayta ishlaydi.\n\n<b>🙅 Biz nimalarni yig‘maymiz</b>\n• Telefon raqamingizni\n• Elektron pochta manzilingizni\n• IP manzilingizni\n• Ismingiz, kontaktlaringiz va boshqa shaxsiy ma’lumotlaringizni\n\n<b>🗂️ Havolalaringiz</b>\nSiz ulashgan havolalarni saqlamaymiz. Ular faqat so‘ralgan mediani olish uchun ishlatiladi va keyin saqlanmaydi.\n\n<b>💸 Ma’lumotlaringizni sotish</b>\nBiz ma’lumotlaringizni sotmaymiz va ulashmaymiz — chunki sotadigan yoki ulashadigan hech narsa yo‘q.\n\n<b>🔗 Uchinchi tomon xizmatlari</b>\nMedia bizning yuklab olish xizmatimiz orqali olinadi. Yuklab olingan kontentga Instagram shartlari tatbiq etiladi.\n\nℹ️ Bu botdan foydalanish orqali siz ushbu maxfiylik siyosatiga rozilik bildirasiz.",
     id: "🔒 <b>Kebijakan Privasi</b>\n\nPrivasi Anda penting bagi kami. Bot ini hanya memproses tautan Instagram yang Anda kirim, dan hanya untuk mengunduh media yang Anda minta.\n\n<b>🙅 Yang tidak kami kumpulkan</b>\n• Nomor telepon Anda\n• Alamat email Anda\n• Alamat IP Anda\n• Nama, kontak, atau data pribadi lainnya\n\n<b>🗂️ Tautan Anda</b>\nKami tidak menyimpan tautan yang Anda bagikan. Tautan hanya digunakan untuk mengambil media yang Anda minta dan tidak disimpan setelahnya.\n\n<b>💸 Menjual informasi Anda</b>\nKami tidak menjual atau membagikan informasi Anda — karena tidak ada yang bisa dijual atau dibagikan.\n\n<b>🔗 Layanan pihak ketiga</b>\nMedia diambil melalui layanan unduhan kami. Ketentuan Instagram berlaku untuk konten yang Anda unduh.\n\nℹ️ Dengan menggunakan bot ini, Anda menyetujui kebijakan privasi ini.",
-    ar: "🔒 <b>سياسة الخصوصية</b>\n\nنحن نهتم بخصوصيتك. يعالج هذا البوت فقط روابط Instagram التي ترسلها، وذلك فقط لتحميل الوسائط التي تطلبها.\n\n<b>🙅 ما لا نجمعه</b>\n• رقم هاتفك\n• بريدك الإلكتروني\n• عنوان IP الخاص بك\n• اسمك أو جهات اتصالك أو أي بيانات شخصية أخرى\n\n<b>🗂️ روابطك</b>\nلا نحتفظ بالروابط التي تشاركها. تُستخدم فقط لجلب الوسائط التي طلبتها ولا يتم حفظها بعد ذلك.\n\n<b>💸 بيع معلوماتك</b>\nلا نبيع معلوماتك أو نشاركها — لأنه لا يوجد شيء لنبيعه أو نشاركه.\n\n<b>🔗 خدمات الطرف الثالث</b>\nيتم جلب الوسائط عبر خدمة التحميل الخاصة بنا. تنطبق شروط Instagram على المحتوى الذي تحمّله.\n\nℹ️ باستخدام هذا البوت، فإنك توافق على سياسة الخصوصية هذه.",
-    uk: "🔒 <b>Політика конфіденційності</b>\n\nВаша конфіденційність важлива для нас. Цей бот обробляє лише надіслані вами посилання Instagram і лише для завантаження запитаних медіа.\n\n<b>🙅 Що ми не збираємо</b>\n• Ваш номер телефону\n• Вашу електронну адресу\n• Вашу IP-адресу\n• Ваше ім'я, контакти чи будь-які інші особисті дані\n\n<b>🗂️ Ваші посилання</b>\nМи не зберігаємо посилання, якими ви ділитеся. Вони використовуються лише для отримання запитаних медіа й після цього не зберігаються.\n\n<b>💸 Продаж вашої інформації</b>\nМи не продаємо та не передаємо вашу інформацію — бо немає чого продавати чи передавати.\n\n<b>🔗 Сторонні сервіси</b>\nМедіа завантажується через наш сервіс завантаження. На контент, який ви завантажуєте, поширюються умови Instagram.\n\nℹ️ Користуючись цим ботом, ви погоджуєтесь із цією політикою конфіденційності.",
-    fa: "🔒 <b>سیاست حفظ حریم خصوصی</b>\n\nحفظ حریم خصوصی شما برای ما مهم است. این ربات فقط لینک‌های Instagram را که ارسال می‌کنید پردازش می‌کند، و تنها برای دانلود رسانه‌ای که درخواست کرده‌اید.\n\n<b>🙅 چه اطلاعاتی را جمع نمی‌کنیم</b>\n• شماره تلفن شما\n• ایمیل شما\n• نشانی IP شما\n• نام، مخاطبین یا هر اطلاعات شخصی دیگر شما\n\n<b>🗂️ لینک‌های شما</b>\nما لینک‌هایی که ارسال می‌کنید را ذخیره نمی‌کنیم. آن‌ها فقط برای دریافت رسانه درخواستی استفاده می‌شوند و پس از آن نگه‌داری نمی‌شوند.\n\n<b>💸 فروش اطلاعات شما</b>\nما اطلاعات شما را نمی‌فروشیم یا به اشتراک نمی‌گذاریم — چون چیزی برای فروش یا به اشتراک گذاشتن وجود ندارد.\n\n<b>🔗 خدمات طرف سوم</b>\nرسانه از طریق سرویس دانلود ما دریافت می‌شود. شرایط خود Instagram بر محتوایی که دانلود می‌کنید اعمال می‌شود.\n\nℹ️ با استفاده از این ربات، شما با این سیاست حفظ حریم خصوصی موافقت می‌کنید.",
-    tr: "🔒 <b>Gizlilik Politikası</b>\n\nGizliliğiniz bizim için önemli. Bu bot yalnızca gönderdiğiniz Instagram bağlantılarını ve yalnızca istediğiniz medyayı indirmek için işler.\n\n<b>🙅 Neleri toplamıyoruz</b>\n• Telefon numaranızı\n• E-posta adresinizi\n• IP adresinizi\n• Adınızı, kişilerinizi veya başka herhangi bir kişisel verinizi\n\n<b>🗂️ Bağlantılarınız</b>\nPaylaştığınız bağlantıları saklamıyoruz. Bunlar yalnızca istediğiniz medyayı almak için kullanılır ve sonrasında tutulmaz.\n\n<b>💸 Bilgilerinizi satmak</b>\nBilgilerinizi satmıyor veya paylaşmıyoruz — çünkü satacak ya da paylaşacak bir şey yok.\n\n<b>🔗 Üçüncü taraf hizmetleri</b>\nMedya, indirme hizmetimiz aracılığıyla alınır. İndirdiğiniz içerik için Instagram'ın kendi koşulları geçerlidir.\n\nℹ️ Bu botu kullanarak bu gizlilik politikasını kabul etmiş olursunuz.",
-    hi: "🔒 <b>गोपनीयता नीति</b>\n\nआपकी निजता हमारे लिए महत्वपूर्ण है। यह बॉट केवल आपके द्वारा भेजे गए Instagram लिंक को प्रोसेस करता है, और वह भी केवल आपके माँगे गए मीडिया को डाउनलोड करने के लिए।\n\n<b>🙅 हम क्या नहीं जमा करते</b>\n• आपका फ़ोन नंबर\n• आपका ईमेल पता\n• आपका IP पता\n• आपका नाम, संपर्क या कोई अन्य व्यक्तिगत जानकारी\n\n<b>🗂️ आपके लिंक</b>\nआपके द्वारा साझा किए गए लिंक हम जमा नहीं करते। वे केवल आपके माँगे गए मीडिया को लाने के लिए उपयोग होते हैं और उसके बाद नहीं रखे जाते।\n\n<b>💸 आपकी जानकारी बेचना</b>\nहम आपकी जानकारी न बेचते हैं न साझा करते हैं — क्योंकि बेचने या साझा करने के लिए कुछ है ही नहीं।\n\n<b>🔗 तीसरे पक्ष की सेवाएँ</b>\nमीडिया हमारी डाउनलोड सेवा के ज़रिए लाया जाता है। आपके डाउनलोड किए गए कंटेंट पर Instagram की अपनी शर्तें लागू होती हैं।\n\nℹ️ इस बॉट का उपयोग करके, आप इस गोपनीयता नीति से सहमत होते हैं।",
+    ar: "🔒 <b>سياسة الخصوصية</b>\n\nخصوصيتك تهمنا. يعالج هذا البوت روابط Instagram التي ترسلها فقط لتحميل الوسائط التي تطلبها.\n\n<b>🙅 ما لا نجمعه</b>\n• رقم هاتفك\n• بريدك الإلكتروني\n• عنوان IP الخاص بك\n• اسمك أو جهات اتصالك أو أي بيانات شخصية أخرى\n\n<b>🗂️ روابطك</b>\nلا نحتفظ بالروابط التي تشاركها. تُستخدم فقط لجلب الوسائط التي طلبتها ولا يتم حفظها بعد ذلك.\n\n<b>💸 بيع معلوماتك</b>\nلا نبيع معلوماتك ولا نشاركها — لأنه لا يوجد شيء لنبيعه أو نشاركه.\n\n<b>🔗 خدمات الطرف الثالث</b>\nيتم جلب الوسائط عبر خدمة التحميل الخاصة بنا. تنطبق شروط Instagram على المحتوى الذي تحمّله.\n\nℹ️ باستخدام هذا البوت، فإنك توافق على سياسة الخصوصية هذه.",
+    uk: "🔒 <b>Політика конфіденційності</b>\n\nВаша конфіденційність важлива для нас. Цей бот обробляє лише надіслані вами посилання Instagram і лише для завантаження запитаних медіа.\n\n<b>🙅 Що ми не збираємо</b>\n• Ваш номер телефону\n• Вашу електронну адресу\n• Вашу IP-адресу\n• Ваше ім'я, контакти чи будь-які інші особисті дані\n\n<b>🗂️ Ваші посилання</b>\nМи не зберігаємо посилання, якими ви ділитеся. Вони використовуються лише для отримання запитаних медіа й після цього не зберігаються.\n\n<b>💸 Продаж вашої інформації</b>\nМи не продаємо та не передаємо вашу інформацію — бо немає чого продавати чи передавати.\n\n<b>🔗 Сторонні сервіси</b>\nМедіа завантажуються через наш сервіс завантаження. На контент, який ви завантажуєте, поширюються умови Instagram.\n\nℹ️ Користуючись цим ботом, ви погоджуєтесь із цією політикою конфіденційності.",
+    fa: "🔒 <b>سیاست حفظ حریم خصوصی</b>\n\nحفظ حریم خصوصی شما برای ما مهم است. این ربات فقط لینک‌های Instagram ارسالی شما را صرفاً برای دانلود رسانه درخواستی پردازش می‌کند.\n\n<b>🙅 چه اطلاعاتی جمع‌آوری نمی‌کنیم</b>\n• شماره تلفن شما\n• ایمیل شما\n• نشانی IP شما\n• نام، مخاطبان یا هرگونه اطلاعات شخصی دیگر شما\n\n<b>🗂️ لینک‌های شما</b>\nما لینک‌هایی را که ارسال می‌کنید ذخیره نمی‌کنیم. آن‌ها فقط برای دریافت رسانه درخواستی استفاده می‌شوند و پس از آن نگهداری نمی‌شوند.\n\n<b>💸 فروش اطلاعات شما</b>\nما اطلاعات شما را نمی‌فروشیم و به اشتراک نمی‌گذاریم — چون چیزی برای فروش یا به اشتراک گذاشتن وجود ندارد.\n\n<b>🔗 خدمات طرف سوم</b>\nرسانه از طریق سرویس دانلود ما دریافت می‌شود. شرایط خود Instagram بر محتوایی که دانلود می‌کنید اعمال می‌شود.\n\nℹ️ با استفاده از این ربات، شما با این سیاست حفظ حریم خصوصی موافقت می‌کنید.",
+    tr: "🔒 <b>Gizlilik Politikası</b>\n\nGizliliğiniz bizim için önemli. Bu bot, yalnızca gönderdiğiniz Instagram bağlantılarını sadece istediğiniz medyayı indirmek için işler.\n\n<b>🙅 Neleri toplamıyoruz</b>\n• Telefon numaranızı\n• E-posta adresinizi\n• IP adresinizi\n• Adınızı, kişilerinizi veya başka herhangi bir kişisel verinizi\n\n<b>🗂️ Bağlantılarınız</b>\nPaylaştığınız bağlantıları saklamıyoruz. Bunlar yalnızca istediğiniz medyayı almak için kullanılır ve sonrasında tutulmaz.\n\n<b>💸 Bilgilerinizin satışı</b>\nBilgilerinizi satmıyor veya paylaşmıyoruz — çünkü satacak ya da paylaşacak bir şey yok.\n\n<b>🔗 Üçüncü taraf hizmetleri</b>\nMedya, indirme hizmetimiz aracılığıyla alınır. İndirdiğiniz içerik için Instagram'ın kendi koşulları geçerlidir.\n\nℹ️ Bu botu kullanarak bu gizlilik politikasını kabul etmiş olursunuz.",
+    hi: "🔒 <b>गोपनीयता नीति</b>\n\nआपकी निजता हमारे लिए महत्वपूर्ण है। यह बॉट केवल आपके द्वारा भेजे गए Instagram लिंक को प्रोसेस करता है, और वह भी केवल आपके अनुरोध किए गए मीडिया को डाउनलोड करने के लिए।\n\n<b>🙅 हम क्या एकत्र नहीं करते</b>\n• आपका फ़ोन नंबर\n• आपका ईमेल पता\n• आपका IP पता\n• आपका नाम, संपर्क या कोई अन्य व्यक्तिगत जानकारी\n\n<b>🗂️ आपके लिंक</b>\nआपके द्वारा साझा किए गए लिंक हम सहेजते नहीं हैं। इनका उपयोग केवल आपके अनुरोध किए गए मीडिया को प्राप्त करने के लिए किया जाता है और उसके बाद इन्हें नहीं रखा जाता।\n\n<b>💸 आपकी जानकारी बेचना</b>\nहम आपकी जानकारी न तो बेचते हैं और न ही साझा करते हैं — क्योंकि बेचने या साझा करने के लिए कुछ है ही नहीं।\n\n<b>🔗 तीसरे पक्ष की सेवाएँ</b>\nमीडिया हमारी डाउनलोड सेवा के ज़रिए प्राप्त किया जाता है। आपके डाउनलोड किए गए कंटेंट पर Instagram की अपनी शर्तें लागू होती हैं।\n\nℹ️ इस बॉट का उपयोग करके, आप इस गोपनीयता नीति से सहमत होते हैं।",
     es: "🔒 <b>Política de Privacidad</b>\n\nTu privacidad nos importa. Este bot solo procesa los enlaces de Instagram que envías, y solo para descargar el contenido que solicitas.\n\n<b>🙅 Lo que no recopilamos</b>\n• Tu número de teléfono\n• Tu correo electrónico\n• Tu dirección IP\n• Tu nombre, contactos o cualquier otro dato personal\n\n<b>🗂️ Tus enlaces</b>\nNo guardamos los enlaces que compartes. Solo se usan para obtener el contenido que solicitaste y no se conservan después.\n\n<b>💸 Venta de tu información</b>\nNo vendemos ni compartimos tu información — porque no hay nada que vender ni compartir.\n\n<b>🔗 Servicios de terceros</b>\nEl contenido se obtiene a través de nuestro servicio de descarga. Se aplican los términos de Instagram al contenido que descargas.\n\nℹ️ Al usar este bot, aceptas esta política de privacidad.",
     pt: "🔒 <b>Política de Privacidade</b>\n\nSua privacidade é importante para nós. Este bot processa apenas os links do Instagram que você envia, e somente para baixar o conteúdo que você solicita.\n\n<b>🙅 O que não coletamos</b>\n• Seu número de telefone\n• Seu e-mail\n• Seu endereço IP\n• Seu nome, contatos ou qualquer outro dado pessoal\n\n<b>🗂️ Seus links</b>\nNão armazenamos os links que você compartilha. Eles são usados apenas para buscar o conteúdo solicitado e não são mantidos depois.\n\n<b>💸 Venda das suas informações</b>\nNão vendemos nem compartilhamos suas informações — porque não há nada para vender ou compartilhar.\n\n<b>🔗 Serviços de terceiros</b>\nO conteúdo é obtido por meio do nosso serviço de download. Os termos do Instagram se aplicam ao conteúdo que você baixa.\n\nℹ️ Ao usar este bot, você concorda com esta política de privacidade.",
-    fr: "🔒 <b>Politique de Confidentialité</b>\n\nVotre vie privée nous tient à cœur. Ce bot traite uniquement les liens Instagram que vous envoyez, et seulement pour télécharger le contenu que vous demandez.\n\n<b>🙅 Ce que nous ne collectons pas</b>\n• Votre numéro de téléphone\n• Votre adresse e-mail\n• Votre adresse IP\n• Votre nom, vos contacts ou toute autre donnée personnelle\n\n<b>🗂️ Vos liens</b>\nNous ne conservons pas les liens que vous partagez. Ils servent uniquement à récupérer le contenu demandé et ne sont pas gardés ensuite.\n\n<b>💸 Vente de vos informations</b>\nNous ne vendons ni ne partageons vos informations — car il n'y a rien à vendre ou à partager.\n\n<b>🔗 Services tiers</b>\nLe contenu est récupéré via notre service de téléchargement. Les conditions d'Instagram s'appliquent au contenu que vous téléchargez.\n\nℹ️ En utilisant ce bot, vous acceptez cette politique de confidentialité."
+    fr: "🔒 <b>Politique de confidentialité</b>\n\nVotre vie privée nous tient à cœur. Ce bot traite uniquement les liens Instagram que vous envoyez, et seulement pour télécharger le contenu que vous demandez.\n\n<b>🙅 Ce que nous ne collectons pas</b>\n• Votre numéro de téléphone\n• Votre adresse e-mail\n• Votre adresse IP\n• Votre nom, vos contacts ou toute autre donnée personnelle\n\n<b>🗂️ Vos liens</b>\nNous ne conservons pas les liens que vous partagez. Ils servent uniquement à récupérer le contenu demandé et ne sont pas gardés ensuite.\n\n<b>💸 Vente de vos informations</b>\nNous ne vendons ni ne partageons vos informations — car il n'y a rien à vendre ou à partager.\n\n<b>🔗 Services tiers</b>\nLe contenu est récupéré via notre service de téléchargement. Les conditions d'Instagram s'appliquent au contenu que vous téléchargez.\n\nℹ️ En utilisant ce bot, vous acceptez cette politique de confidentialité."
   },
 
   welcomeTitle: {
@@ -124,7 +214,7 @@ const TEXT = {
     uz: "🚀 <b>instadrop'ga xush kelibsiz!</b>\nInstagram uchun oddiy va tezkor yuklagich.",
     id: "🚀 <b>Selamat datang di instadrop!</b>\nPengunduh Instagram yang sederhana dan cepat.",
     ar: "🚀 <b>مرحبًا بك في instadrop!</b>\nأداة بسيطة وسريعة لتحميل محتوى Instagram.",
-    uk: "🚀 <b>Ласкаво просимо до instadrop!</b>\nПростий і швидкий завантажувач Instagram.",
+    uk: "🚀 <b>Ласкаво просимо до instadrop!</b>\nПростий і швидкий завантажувач з Instagram.",
     fa: "🚀 <b>به instadrop خوش آمدید!</b>\nدانلودر ساده و سریع برای Instagram.",
     tr: "🚀 <b>instadrop'a hoş geldiniz!</b>\nBasit ve hızlı Instagram indiriciniz.",
     hi: "🚀 <b>instadrop में आपका स्वागत है!</b>\nआपका सरल और तेज़ Instagram डाउनलोडर।",
@@ -151,24 +241,24 @@ const TEXT = {
   profileSupport: {
     en: "👤 <b>Profile support</b>\n• Profile picture  • Account details\n• Followers &amp; following  • Post count\n• Name &amp; bio  • Verification status",
     ru: "👤 <b>Поддержка профилей</b>\n• Фото профиля  • Данные аккаунта\n• Подписчики и подписки  • Количество постов\n• Имя и био  • Статус верификации",
-    uz: "👤 <b>Profil qo‘llab-quvvatlashi</b>\n• Profil rasmi  • Hisob ma’lumotlari\n• Obunachilar va obunalar  • Postlar soni\n• Ism va bio  • Tasdiqlash holati",
+    uz: "👤 <b>Profillarni qo‘llab-quvvatlash</b>\n• Profil rasmi  • Hisob ma’lumotlari\n• Obunachilar va obunalar  • Postlar soni\n• Ism va bio  • Tasdiqlash holati",
     id: "👤 <b>Dukungan profil</b>\n• Foto profil  • Detail akun\n• Pengikut &amp; mengikuti  • Jumlah postingan\n• Nama &amp; bio  • Status verifikasi",
-    ar: "👤 <b>دعم الملفات الشخصية</b>\n• صورة الملف الشخصي  • تفاصيل الحساب\n• المتابعون والمتابَعون  • عدد المنشورات\n• الاسم والسيرة الذاتية  • حالة التحقق",
+    ar: "👤 <b>دعم الملفات الشخصية</b>\n• صورة الملف الشخصي  • تفاصيل الحساب\n• المتابعون والمتابَعون  • عدد المنشورات\n• الاسم والسيرة الذاتية  • حالة التوثيق",
     uk: "👤 <b>Підтримка профілів</b>\n• Фото профілю  • Дані акаунта\n• Підписники та підписки  • Кількість дописів\n• Ім'я та біо  • Статус верифікації",
     fa: "👤 <b>پشتیبانی از پروفایل</b>\n• عکس پروفایل  • اطلاعات حساب\n• دنبال‌کنندگان و دنبال‌شده‌ها  • تعداد پست‌ها\n• نام و بیو  • وضعیت تأیید",
-    tr: "👤 <b>Profil desteği</b>\n• Profil fotoğrafı  • Hesap bilgileri\n• Takipçiler &amp; takip edilenler  • Gönderi sayısı\n• İsim &amp; bio  • Doğrulama durumu",
+    tr: "👤 <b>Profil desteği</b>\n• Profil fotoğrafı  • Hesap bilgileri\n• Takipçiler ve takip edilenler  • Gönderi sayısı\n• İsim ve bio  • Doğrulama durumu",
     hi: "👤 <b>प्रोफ़ाइल सपोर्ट</b>\n• प्रोफ़ाइल फोटो  • अकाउंट विवरण\n• फ़ॉलोअर्स और फ़ॉलोइंग  • पोस्ट की संख्या\n• नाम और बायो  • वेरिफिकेशन स्थिति",
     es: "👤 <b>Compatibilidad con perfiles</b>\n• Foto de perfil  • Datos de la cuenta\n• Seguidores y seguidos  • Número de publicaciones\n• Nombre y biografía  • Estado de verificación",
     pt: "👤 <b>Suporte a perfis</b>\n• Foto de perfil  • Detalhes da conta\n• Seguidores e seguindo  • Número de publicações\n• Nome e bio  • Status de verificação",
-    fr: "👤 <b>Prise en charge des profils</b>\n• Photo de profil  • Détails du compte\n• Abonnés &amp; abonnements  • Nombre de publications\n• Nom &amp; bio  • Statut de vérification"
+    fr: "👤 <b>Prise en charge des profils</b>\n• Photo de profil  • Détails du compte\n• Abonnés et abonnements  • Nombre de publications\n• Nom et bio  • Statut de vérification"
   },
 
   mediaDetails: {
     en: "🖼️ <b>Media details</b>\n• Username  • Caption\n• Upload date  • Likes\n• Comments  • Views\n• Plays",
     ru: "🖼️ <b>Данные медиа</b>\n• Имя пользователя  • Описание\n• Дата загрузки  • Лайки\n• Комментарии  • Просмотры\n• Воспроизведения",
-    uz: "🖼️ <b>Media ma’lumotlari</b>\n• Foydalanuvchi nomi  • Izoh\n• Yuklangan sana  • Layklar\n• Izohlar  • Ko‘rishlar\n• Ko‘rishlar soni",
+    uz: "🖼️ <b>Media ma’lumotlari</b>\n• Foydalanuvchi nomi  • Tavsif\n• Yuklangan sana  • Layklar\n• Izohlar  • Ko‘rishlar\n• Ijrolar",
     id: "🖼️ <b>Detail media</b>\n• Nama pengguna  • Caption\n• Tanggal unggah  • Suka\n• Komentar  • Tayangan\n• Pemutaran",
-    ar: "🖼️ <b>تفاصيل الوسائط</b>\n• اسم المستخدم  • الوصف\n• تاريخ الرفع  • الإعجابات\n• التعليقات  • المشاهدات\n• مرات التشغيل",
+    ar: "🖼️ <b>تفاصيل الوسائط</b>\n• اسم المستخدم  • الوصف\n• تاريخ النشر  • الإعجابات\n• التعليقات  • المشاهدات\n• مرات التشغيل",
     uk: "🖼️ <b>Деталі медіа</b>\n• Ім'я користувача  • Підпис\n• Дата завантаження  • Вподобання\n• Коментарі  • Перегляди\n• Відтворення",
     fa: "🖼️ <b>جزئیات رسانه</b>\n• نام کاربری  • کپشن\n• تاریخ انتشار  • لایک‌ها\n• نظرات  • بازدیدها\n• پخش‌ها",
     tr: "🖼️ <b>Medya detayları</b>\n• Kullanıcı adı  • Açıklama\n• Yükleme tarihi  • Beğeniler\n• Yorumlar  • Görüntülenmeler\n• Oynatmalar",
@@ -196,13 +286,13 @@ const TEXT = {
   working: {
     en: "⏳ <b>Working on it...</b>\n\n🔎 Reading the Instagram link and preparing your media.",
     ru: "⏳ <b>Обрабатываю...</b>\n\n🔎 Читаю ссылку Instagram и подготавливаю медиа.",
-    uz: "⏳ <b>Ishlayapman...</b>\n\n🔎 Instagram havolasi o‘qilmoqda va media tayyorlanmoqda.",
+    uz: "⏳ <b>Qayta ishlanmoqda...</b>\n\n🔎 Instagram havolasi o‘qilmoqda va media tayyorlanmoqda.",
     id: "⏳ <b>Sedang memproses...</b>\n\n🔎 Membaca tautan Instagram dan menyiapkan media Anda.",
-    ar: "⏳ <b>جارٍ المعالجة...</b>\n\n🔎 أقرأ رابط Instagram وأجهز الوسائط الخاصة بك.",
+    ar: "⏳ <b>جارٍ العمل على طلبك...</b>\n\n🔎 أقرأ رابط Instagram وأجهّز الوسائط الخاصة بك.",
     uk: "⏳ <b>Обробляю...</b>\n\n🔎 Читаю посилання Instagram і готую медіа.",
     fa: "⏳ <b>در حال پردازش...</b>\n\n🔎 لینک Instagram در حال بررسی و رسانه شما در حال آماده‌سازی است.",
     tr: "⏳ <b>İşleniyor...</b>\n\n🔎 Instagram bağlantısı okunuyor ve medyanız hazırlanıyor.",
-    hi: "⏳ <b>काम हो रहा है...</b>\n\n🔎 Instagram लिंक पढ़ा जा रहा है और आपका मीडिया तैयार किया जा रहा है।",
+    hi: "⏳ <b>प्रोसेस हो रहा है...</b>\n\n🔎 Instagram लिंक जाँचा जा रहा है और आपका मीडिया तैयार किया जा रहा है।",
     es: "⏳ <b>Trabajando en ello...</b>\n\n🔎 Leyendo el enlace de Instagram y preparando tu contenido.",
     pt: "⏳ <b>Trabalhando nisso...</b>\n\n🔎 Lendo o link do Instagram e preparando sua mídia.",
     fr: "⏳ <b>En cours de traitement...</b>\n\n🔎 Lecture du lien Instagram et préparation de votre média."
@@ -212,12 +302,12 @@ const TEXT = {
     en: "❌ <b>I couldn't reach the download service.</b>\n\nPlease check the Instagram link and try again in a moment.",
     ru: "❌ <b>Не удалось связаться с сервисом загрузки.</b>\n\nПроверьте ссылку Instagram и попробуйте ещё раз.",
     uz: "❌ <b>Yuklab olish xizmatiga ulanib bo‘lmadi.</b>\n\nInstagram havolasini tekshirib, birozdan keyin qayta urinib ko‘ring.",
-    id: "❌ <b>Saya tidak dapat terhubung ke layanan unduhan.</b>\n\nPeriksa tautan Instagram dan coba lagi sebentar lagi.",
+    id: "❌ <b>Saya tidak dapat terhubung ke layanan unduhan.</b>\n\nPeriksa tautan Instagram dan coba kembali beberapa saat lagi.",
     ar: "❌ <b>تعذر الاتصال بخدمة التحميل.</b>\n\nتحقق من رابط Instagram وحاول مرة أخرى بعد قليل.",
     uk: "❌ <b>Не вдалося підключитися до сервісу завантаження.</b>\n\nПеревірте посилання Instagram і спробуйте ще раз.",
     fa: "❌ <b>نتوانستم به سرویس دانلود متصل شوم.</b>\n\nلینک Instagram را بررسی کنید و دوباره تلاش کنید.",
     tr: "❌ <b>İndirme hizmetine ulaşılamadı.</b>\n\nInstagram bağlantısını kontrol edip biraz sonra tekrar deneyin.",
-    hi: "❌ <b>डाउनलोड सेवा से कनेक्ट नहीं हो सका।</b>\n\nInstagram लिंक जाँचें और थोड़ी देर बाद फिर कोशिश करें।",
+    hi: "❌ <b>डाउनलोड सेवा से संपर्क नहीं हो सका।</b>\n\nInstagram लिंक जाँचें और थोड़ी देर बाद फिर कोशिश करें।",
     es: "❌ <b>No pude conectarme al servicio de descarga.</b>\n\nRevisa el enlace de Instagram e inténtalo de nuevo en un momento.",
     pt: "❌ <b>Não consegui acessar o serviço de download.</b>\n\nVerifique o link do Instagram e tente novamente em instantes.",
     fr: "❌ <b>Je n'ai pas pu joindre le service de téléchargement.</b>\n\nVérifiez le lien Instagram et réessayez dans un instant."
@@ -230,9 +320,9 @@ const TEXT = {
     id: "⚠️ <b>Layanan unduhan memberikan respons yang tidak terduga.</b>\n\nCoba kirim kembali tautan Instagram.",
     ar: "⚠️ <b>أعادت خدمة التحميل استجابة غير متوقعة.</b>\n\nحاول إرسال رابط Instagram مرة أخرى.",
     uk: "⚠️ <b>Сервіс завантаження повернув неочікувану відповідь.</b>\n\nСпробуйте надіслати посилання Instagram ще раз.",
-    fa: "⚠️ <b>سرویس دانلود پاسخ غیرمنتظره‌ای برگرداند.</b>\n\nلینک Instagram را دوباره ارسال کنید.",
+    fa: "⚠️ <b>سرویس دانلود پاسخ غیرمنتظره‌ای ارسال کرد.</b>\n\nلینک Instagram را دوباره ارسال کنید.",
     tr: "⚠️ <b>İndirme hizmeti beklenmeyen bir yanıt verdi.</b>\n\nInstagram bağlantısını tekrar deneyin.",
-    hi: "⚠️ <b>डाउनलोड सेवा ने अप्रत्याशित जवाब दिया।</b>\n\nInstagram लिंक फिर से भेजें।",
+    hi: "⚠️ <b>डाउनलोड सेवा से अप्रत्याशित प्रतिक्रिया मिली।</b>\n\nInstagram लिंक फिर से भेजें।",
     es: "⚠️ <b>El servicio de descarga devolvió una respuesta inesperada.</b>\n\nInténtalo de nuevo con el enlace de Instagram.",
     pt: "⚠️ <b>O serviço de download retornou uma resposta inesperada.</b>\n\nTente novamente com o link do Instagram.",
     fr: "⚠️ <b>Le service de téléchargement a renvoyé une réponse inattendue.</b>\n\nRéessayez avec le lien Instagram."
@@ -240,7 +330,7 @@ const TEXT = {
 
   mediaNotFound: {
     en: "❌ <b>I couldn't find any downloadable media in that Instagram link.</b>\n\nPlease check the link and try again.",
-    ru: "❌ <b>Не удалось найти загружаемые медиа в этой ссылке Instagram.</b>\n\nПроверьте ссылку и попробуйте ещё раз.",
+    ru: "❌ <b>Не удалось найти медиа для скачивания по этой ссылке Instagram.</b>\n\nПроверьте ссылку и попробуйте ещё раз.",
     uz: "❌ <b>Ushbu Instagram havolasida yuklab olinadigan media topilmadi.</b>\n\nHavolani tekshirib, qayta urinib ko‘ring.",
     id: "❌ <b>Saya tidak menemukan media yang dapat diunduh di tautan Instagram tersebut.</b>\n\nPeriksa tautannya dan coba lagi.",
     ar: "❌ <b>لم أتمكن من العثور على وسائط قابلة للتحميل في هذا الرابط.</b>\n\nتحقق من الرابط وحاول مرة أخرى.",
@@ -255,17 +345,17 @@ const TEXT = {
 
   noVideo: {
     en: "❌ <b>I couldn't find a downloadable video in this reel/post.</b>\n\nPlease try the link again.",
-    ru: "❌ <b>Не удалось найти загружаемое видео в этом Reels/посте.</b>\n\nПопробуйте отправить ссылку ещё раз.",
+    ru: "❌ <b>Не удалось найти видео для скачивания в этом Reels/посте.</b>\n\nПопробуйте отправить ссылку ещё раз.",
     uz: "❌ <b>Ushbu Reels/postda yuklab olinadigan video topilmadi.</b>\n\nHavolani qayta yuboring.",
     id: "❌ <b>Saya tidak menemukan video yang dapat diunduh di reel/postingan ini.</b>\n\nCoba kirim tautan lagi.",
     ar: "❌ <b>لم أتمكن من العثور على فيديو قابل للتحميل في هذا المنشور.</b>\n\nحاول إرسال الرابط مرة أخرى.",
     uk: "❌ <b>Не вдалося знайти відео для завантаження в цьому Reels/дописі.</b>\n\nСпробуйте надіслати посилання ще раз.",
-    fa: "❌ <b>ویدیوی قابل دانلودی در این ریل/پست پیدا نشد.</b>\n\nلینک را دوباره ارسال کنید.",
+    fa: "❌ <b>ویدیوی قابل دانلودی در این Reel/پست پیدا نشد.</b>\n\nلینک را دوباره ارسال کنید.",
     tr: "❌ <b>Bu reel/gönderide indirilebilir video bulunamadı.</b>\n\nBağlantıyı tekrar deneyin.",
     hi: "❌ <b>इस Reel/पोस्ट में कोई डाउनलोड करने योग्य वीडियो नहीं मिला।</b>\n\nलिंक फिर से भेजें।",
-    es: "❌ <b>No encontré un video descargable en este reel/publicación.</b>\n\nInténtalo de nuevo con el enlace.",
-    pt: "❌ <b>Não encontrei um vídeo para baixar neste reel/publicação.</b>\n\nTente novamente com o link.",
-    fr: "❌ <b>Je n'ai trouvé aucune vidéo téléchargeable dans ce reel/publication.</b>\n\nRéessayez avec le lien."
+    es: "❌ <b>No encontré un video descargable en este reel o en esta publicación.</b>\n\nInténtalo de nuevo con el enlace.",
+    pt: "❌ <b>Não encontrei um vídeo para baixar neste reel ou nesta publicação.</b>\n\nTente novamente com o link.",
+    fr: "❌ <b>Je n'ai trouvé aucune vidéo téléchargeable dans ce reel ou cette publication.</b>\n\nRéessayez avec le lien."
   },
 
   unexpected: {
@@ -276,7 +366,7 @@ const TEXT = {
     ar: "⚠️ <b>حدث خطأ غير متوقع أثناء معالجة طلبك.</b>\n\nحاول إرسال رابط Instagram مرة أخرى. إذا استمرت المشكلة، حاول لاحقًا.",
     uk: "⚠️ <b>Під час обробки вашого запиту сталася неочікувана помилка.</b>\n\nСпробуйте надіслати посилання Instagram ще раз. Якщо проблема не зникне, спробуйте пізніше.",
     fa: "⚠️ <b>هنگام پردازش درخواست شما خطای غیرمنتظره‌ای رخ داد.</b>\n\nلینک Instagram را دوباره ارسال کنید. اگر مشکل ادامه داشت، بعداً دوباره تلاش کنید.",
-    tr: "⚠️ <b>İsteğiniz işlenirken beklenmeyen bir hata oluştu.</b>\n\nInstagram bağlantısını tekrar deneyin. Sorun devam ederse biraz sonra tekrar deneyin.",
+    tr: "⚠️ <b>İsteğiniz işlenirken beklenmeyen bir hata oluştu.</b>\n\nLütfen Instagram bağlantısını tekrar gönderin. Sorun devam ederse biraz sonra yeniden deneyin.",
     hi: "⚠️ <b>आपके अनुरोध को प्रोसेस करते समय कुछ अप्रत्याशित हुआ।</b>\n\nInstagram लिंक फिर से भेजें। समस्या बनी रहे तो थोड़ी देर बाद दोबारा कोशिश करें।",
     es: "⚠️ <b>Ocurrió algo inesperado al procesar tu solicitud.</b>\n\nInténtalo de nuevo con el enlace de Instagram. Si el problema continúa, prueba un poco más tarde.",
     pt: "⚠️ <b>Algo inesperado aconteceu ao processar sua solicitação.</b>\n\nTente novamente com o link do Instagram. Se o problema continuar, tente de novo mais tarde.",
@@ -286,7 +376,7 @@ const TEXT = {
   needInstagram: {
     en: "📎 <b>I need an Instagram link to get started.</b>\n\n<blockquote>Send me the link to a:\n📸 Post\n🖼️ Carousel\n🎬 Reel\n👤 Profile</blockquote>\n\n💡 Just copy the Instagram URL and paste it here.",
     ru: "📎 <b>Для начала мне нужна ссылка Instagram.</b>\n\n<blockquote>Отправьте ссылку на:\n📸 Пост\n🖼️ Карусель\n🎬 Reels\n👤 Профиль</blockquote>\n\n💡 Просто скопируйте ссылку Instagram и отправьте её сюда.",
-    uz: "📎 <b>Boshlash uchun Instagram havolasi kerak.</b>\n\n<blockquote>Quyidagilardan birining havolasini yuboring:\n📸 Post\n🖼️ Karusel\n🎬 Reels\n👤 Profil</blockquote>\n\n💡 Instagram URL manzilini nusxalab shu yerga yuboring.",
+    uz: "📎 <b>Boshlash uchun Instagram havolasi kerak.</b>\n\n<blockquote>Quyidagilardan birining havolasini yuboring:\n📸 Post\n🖼️ Karusel\n🎬 Reels\n👤 Profil</blockquote>\n\n💡 Instagram URL manzilini nusxalab, shu yerga yuboring.",
     id: "📎 <b>Saya membutuhkan tautan Instagram untuk memulai.</b>\n\n<blockquote>Kirim tautan:\n📸 Postingan\n🖼️ Carousel\n🎬 Reel\n👤 Profil</blockquote>\n\n💡 Salin URL Instagram dan kirim ke sini.",
     ar: "📎 <b>أحتاج إلى رابط Instagram للبدء.</b>\n\n<blockquote>أرسل رابط:\n📸 منشور\n🖼️ منشور متعدد\n🎬 Reel\n👤 ملف شخصي</blockquote>\n\n💡 انسخ رابط Instagram وأرسله هنا.",
     uk: "📎 <b>Для початку мені потрібне посилання Instagram.</b>\n\n<blockquote>Надішліть посилання на:\n📸 Допис\n🖼️ Карусель\n🎬 Reels\n👤 Профіль</blockquote>\n\n💡 Просто скопіюйте URL Instagram і надішліть його сюди.",
@@ -295,7 +385,7 @@ const TEXT = {
     hi: "📎 <b>शुरू करने के लिए मुझे Instagram लिंक चाहिए।</b>\n\n<blockquote>इनमें से किसी का लिंक भेजें:\n📸 पोस्ट\n🖼️ कैरोसेल\n🎬 Reel\n👤 प्रोफ़ाइल</blockquote>\n\n💡 Instagram URL कॉपी करके यहाँ भेजें।",
     es: "📎 <b>Necesito un enlace de Instagram para empezar.</b>\n\n<blockquote>Envíame el enlace de:\n📸 Publicación\n🖼️ Carrusel\n🎬 Reel\n👤 Perfil</blockquote>\n\n💡 Solo copia la URL de Instagram y pégala aquí.",
     pt: "📎 <b>Preciso de um link do Instagram para começar.</b>\n\n<blockquote>Envie-me o link de:\n📸 Publicação\n🖼️ Carrossel\n🎬 Reel\n👤 Perfil</blockquote>\n\n💡 Basta copiar a URL do Instagram e colar aqui.",
-    fr: "📎 <b>J'ai besoin d'un lien Instagram pour commencer.</b>\n\n<blockquote>Envoyez-moi le lien d'une :\n📸 Publication\n🖼️ Carrousel\n🎬 Reel\n👤 Profil</blockquote>\n\n💡 Copiez simplement l'URL Instagram et collez-la ici."
+    fr: "📎 <b>J'ai besoin d'un lien Instagram pour commencer.</b>\n\n<blockquote>Envoyez-moi un lien vers :\n📸 Une publication\n🖼️ Un carrousel\n🎬 Un Reel\n👤 Un profil</blockquote>\n\n💡 Copiez simplement l'URL Instagram et collez-la ici."
   },
 
   downloadReady: {
@@ -310,7 +400,7 @@ const TEXT = {
     hi: "✅ <b>डाउनलोड तैयार है!</b>\n\n📥 <b>instadrop</b> द्वारा भेजा गया",
     es: "✅ <b>¡Descarga lista!</b>\n\n📥 Entregado por <b>instadrop</b>",
     pt: "✅ <b>Download pronto!</b>\n\n📥 Entregue por <b>instadrop</b>",
-    fr: "✅ <b>Téléchargement prêt !</b>\n\n📥 Livré par <b>instadrop</b>"
+    fr: "✅ <b>Téléchargement prêt !</b>\n\n📥 Envoyé par <b>instadrop</b>"
   },
 
   coverPhoto: {
@@ -319,10 +409,10 @@ const TEXT = {
     uz: "🖼️ <b>Muqova rasmi</b>\n\n✨ Siz so‘ragan muqova rasmi.",
     id: "🖼️ <b>Foto Sampul</b>\n\n✨ Berikut gambar sampul yang Anda minta.",
     ar: "🖼️ <b>صورة الغلاف</b>\n\n✨ إليك صورة الغلاف التي طلبتها.",
-    uk: "🖼️ <b>Обкладинка</b>\n\n✨ Ось зображення обкладинки, яке ви запитали.",
+    uk: "🖼️ <b>Обкладинка</b>\n\n✨ Ось зображення обкладинки, яке ви запитували.",
     fa: "🖼️ <b>تصویر کاور</b>\n\n✨ تصویر کاور موردنظر شما آماده است.",
     tr: "🖼️ <b>Kapak Fotoğrafı</b>\n\n✨ İstediğiniz kapak görseli burada.",
-    hi: "🖼️ <b>कवर फोटो</b>\n\n✨ यह वह कवर इमेज है जो आपने माँगी थी।",
+    hi: "🖼️ <b>कवर फोटो</b>\n\n✨ आपकी माँगी गई कवर इमेज यहाँ है।",
     es: "🖼️ <b>Foto de portada</b>\n\n✨ Aquí está la imagen de portada que solicitaste.",
     pt: "🖼️ <b>Foto de capa</b>\n\n✨ Aqui está a imagem de capa que você solicitou.",
     fr: "🖼️ <b>Photo de couverture</b>\n\n✨ Voici l'image de couverture que vous avez demandée."
@@ -346,13 +436,13 @@ const TEXT = {
   profilePicReady: {
     en: "👤 <b>Profile Picture</b>\n\n✨ Here is the profile picture of the author.",
     ru: "👤 <b>Фото профиля</b>\n\n✨ Вот фото профиля автора.",
-    uz: "👤 <b>Profil rasmi</b>\n\n✨ Muallifning profil rasmi.",
+    uz: "👤 <b>Profil rasmi</b>\n\n✨ Hisob egasining profil rasmi.",
     id: "👤 <b>Foto Profil</b>\n\n✨ Berikut foto profil pembuat konten.",
-    ar: "👤 <b>صورة الملف الشخصي</b>\n\n✨ إليك صورة الملف الشخصي للمؤلف.",
+    ar: "👤 <b>صورة الملف الشخصي</b>\n\n✨ إليك صورة الملف الشخصي لصاحب الحساب.",
     uk: "👤 <b>Фото профілю</b>\n\n✨ Ось фото профілю автора.",
-    fa: "👤 <b>عکس پروفایل</b>\n\n✨ این عکس پروفایل سازنده اثر است.",
-    tr: "👤 <b>Profil Fotoğrafı</b>\n\n✨ İşte yazarın profil fotoğrafı.",
-    hi: "👤 <b>प्रोफ़ाइल फोटो</b>\n\n✨ यह लेखक की प्रोफ़ाइल फोटो है।",
+    fa: "👤 <b>عکس پروفایل</b>\n\n✨ این عکس پروفایل صاحب حساب است.",
+    tr: "👤 <b>Profil Fotoğrafı</b>\n\n✨ İşte hesap sahibinin profil fotoğrafı.",
+    hi: "👤 <b>प्रोफ़ाइल फोटो</b>\n\n✨ यह अकाउंट की प्रोफ़ाइल फोटो है।",
     es: "👤 <b>Foto de perfil</b>\n\n✨ Aquí está la foto de perfil del autor.",
     pt: "👤 <b>Foto de perfil</b>\n\n✨ Aqui está a foto de perfil do autor.",
     fr: "👤 <b>Photo de profil</b>\n\n✨ Voici la photo de profil de l'auteur."
@@ -366,7 +456,7 @@ const TEXT = {
     ar: "⏰ <b>صورة الملف الشخصي غير متوفرة.</b>\n\nأرسل رابط Instagram مرة أخرى.",
     uk: "⏰ <b>Фото профілю недоступне.</b>\n\nНадішліть посилання Instagram ще раз.",
     fa: "⏰ <b>عکس پروفایل در دسترس نیست.</b>\n\nلینک Instagram را دوباره ارسال کنید.",
-    tr: "⏰ <b>Profil fotoğrafı kullanılamıyor.</b>\n\nInstagram bağlantısını tekrar gönderin.",
+    tr: "⏰ <b>Profil fotoğrafı mevcut değil.</b>\n\nInstagram bağlantısını tekrar gönderin.",
     hi: "⏰ <b>प्रोफ़ाइल फोटो उपलब्ध नहीं है।</b>\n\nInstagram लिंक फिर से भेजें।",
     es: "⏰ <b>Foto de perfil no disponible.</b>\n\nEnvía de nuevo el enlace de Instagram.",
     pt: "⏰ <b>Foto de perfil indisponível.</b>\n\nEnvie o link do Instagram novamente.",
@@ -406,7 +496,7 @@ const TEXT = {
   detailsExpired: {
     en: "⏰ <b>Sorry, these details are no longer available.</b>\n\nPlease send the Instagram link again.",
     ru: "⏰ <b>Извините, эти данные больше недоступны.</b>\n\nОтправьте ссылку Instagram ещё раз.",
-    uz: "⏰ <b>Kechirasiz, bu ma’lumotlar mavjud emas.</b>\n\nInstagram havolasini qayta yuboring.",
+    uz: "⏰ <b>Kechirasiz, bu ma’lumotlar endi mavjud emas.</b>\n\nInstagram havolasini qayta yuboring.",
     id: "⏰ <b>Maaf, detail ini sudah tidak tersedia.</b>\n\nKirim kembali tautan Instagram.",
     ar: "⏰ <b>عذرًا، لم تعد هذه التفاصيل متوفرة.</b>\n\nأرسل رابط Instagram مرة أخرى.",
     uk: "⏰ <b>На жаль, ці дані більше недоступні.</b>\n\nНадішліть посилання Instagram ще раз.",
@@ -431,7 +521,7 @@ const LABELS = {
     hi: "👤 प्रोफ़ाइल", es: "👤 Perfil", pt: "👤 Perfil", fr: "👤 Profil"
   },
   username: {
-    en: "👤 Username", ru: "👤 Имя пользователя", uz: "👤 Foydalanuvchi", id: "👤 Nama pengguna",
+    en: "👤 Username", ru: "👤 Имя пользователя", uz: "👤 Foydalanuvchi nomi", id: "👤 Nama pengguna",
     ar: "👤 اسم المستخدم", uk: "👤 Ім'я користувача", fa: "👤 نام کاربری", tr: "👤 Kullanıcı adı",
     hi: "👤 यूज़रनेम", es: "👤 Usuario", pt: "👤 Usuário", fr: "👤 Nom d'utilisateur"
   },
@@ -452,7 +542,7 @@ const LABELS = {
   },
   following: {
     en: "👤 Following", ru: "👤 Подписки", uz: "👤 Obunalar", id: "👤 Mengikuti",
-    ar: "👤 المتابَعون", uk: "👤 Підписки", fa: "👤 دنبال‌شده‌ها", tr: "👤 Takip edilen",
+    ar: "👤 المتابَعون", uk: "👤 Підписки", fa: "👤 دنبال‌شده‌ها", tr: "👤 Takip edilenler",
     hi: "👤 फ़ॉलोइंग", es: "👤 Seguidos", pt: "👤 Seguindo", fr: "👤 Abonnements"
   },
   posts: {
@@ -462,21 +552,21 @@ const LABELS = {
   },
   verified: {
     en: "✅ Verified", ru: "✅ Верифицирован", uz: "✅ Tasdiqlangan", id: "✅ Terverifikasi",
-    ar: "✅ تم التحقق", uk: "✅ Верифіковано", fa: "✅ تأیید شده", tr: "✅ Doğrulanmış",
+    ar: "✅ موثّق", uk: "✅ Верифіковано", fa: "✅ تأیید شده", tr: "✅ Doğrulanmış",
     hi: "✅ वेरिफाइड", es: "✅ Verificado", pt: "✅ Verificado", fr: "✅ Vérifié"
   },
   private: {
-    en: "🔒 Private Account", ru: "🔒 Приватный аккаунт", uz: "🔒 Yopiq akkaunt", id: "🔒 Akun Privat",
+    en: "🔒 Private Account", ru: "🔒 Приватный аккаунт", uz: "🔒 Yopiq hisob", id: "🔒 Akun Privat",
     ar: "🔒 حساب خاص", uk: "🔒 Приватний акаунт", fa: "🔒 حساب خصوصی", tr: "🔒 Gizli Hesap",
     hi: "🔒 प्राइवेट अकाउंट", es: "🔒 Cuenta privada", pt: "🔒 Conta privada", fr: "🔒 Compte privé"
   },
   caption: {
-    en: "📝 Caption", ru: "📝 Описание", uz: "📝 Izoh", id: "📝 Caption",
+    en: "📝 Caption", ru: "📝 Описание", uz: "📝 Tavsif", id: "📝 Caption",
     ar: "📝 الوصف", uk: "📝 Підпис", fa: "📝 کپشن", tr: "📝 Açıklama",
     hi: "📝 कैप्शन", es: "📝 Descripción", pt: "📝 Legenda", fr: "📝 Légende"
   },
   taken: {
-    en: "📅 Taken", ru: "📅 Дата", uz: "📅 Sana", id: "📅 Diambil",
+    en: "📅 Taken", ru: "📅 Дата", uz: "📅 Sana", id: "📅 Tanggal",
     ar: "📅 التاريخ", uk: "📅 Дата", fa: "📅 تاریخ", tr: "📅 Tarih",
     hi: "📅 तारीख", es: "📅 Fecha", pt: "📅 Data", fr: "📅 Date"
   },
@@ -496,7 +586,7 @@ const LABELS = {
     hi: "👀 व्यूज़", es: "👀 Visualizaciones", pt: "👀 Visualizações", fr: "👀 Vues"
   },
   plays: {
-    en: "▶️ Plays", ru: "▶️ Воспроизведения", uz: "▶️ Ko‘rishlar", id: "▶️ Pemutaran",
+    en: "▶️ Plays", ru: "▶️ Воспроизведения", uz: "▶️ Ijrolar", id: "▶️ Pemutaran",
     ar: "▶️ مرات التشغيل", uk: "▶️ Відтворення", fa: "▶️ پخش‌ها", tr: "▶️ Oynatmalar",
     hi: "▶️ प्लेज़", es: "▶️ Reproducciones", pt: "▶️ Reproduções", fr: "▶️ Lectures"
   },
@@ -508,8 +598,39 @@ const LABELS = {
 };
 
 const AUTO_LANGUAGE_MAP = {
-  ru: "ru", uk: "uk", uz: "uz", id: "id", ar: "ar", fa: "fa", tr: "tr",
-  hi: "hi", en: "en", es: "es", pt: "pt", "pt-br": "pt", fr: "fr"
+  ru: "ru",
+  uk: "uk",
+  ua: "uk",
+  uz: "uz",
+  id: "id",
+  in: "id",
+  ar: "ar",
+  fa: "fa",
+  pes: "fa",
+  prs: "fa",
+  tr: "tr",
+  hi: "hi",
+  en: "en",
+  es: "es",
+  pt: "pt",
+  "pt-br": "pt",
+  "pt-pt": "pt",
+  fr: "fr"
+};
+
+const LOCALE_MAP = {
+  en: "en-US",
+  ru: "ru-RU",
+  uz: "uz-Latn-UZ",
+  id: "id-ID",
+  ar: "ar-SA",
+  uk: "uk-UA",
+  fa: "fa-IR",
+  tr: "tr-TR",
+  hi: "hi-IN",
+  es: "es-ES",
+  pt: "pt-BR",
+  fr: "fr-FR"
 };
 
 
@@ -530,7 +651,7 @@ function setLanguage(chatId, language) {
 
 function ensureLanguage(chatId, from) {
   if (!chatId || userLanguages.has(String(chatId))) return;
-  const code = String(from?.language_code || "").toLowerCase();
+  const code = String(from?.language_code || "").toLowerCase().replace(/_/g, "-");
   setLanguage(
     chatId,
     AUTO_LANGUAGE_MAP[code] || AUTO_LANGUAGE_MAP[code.split("-")[0]] || "en"
@@ -708,6 +829,21 @@ function formatNumber(num) {
   const n = Number(num);
   if (Number.isNaN(n)) return String(num);
   return n.toLocaleString("en-US");
+}
+
+function formatDate(timestampMs, language = "en") {
+  const locale = LOCALE_MAP[language] || "en-US";
+  try {
+    return (
+      new Intl.DateTimeFormat(locale, {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "UTC"
+      }).format(new Date(timestampMs)) + " UTC"
+    );
+  } catch {
+    return new Date(timestampMs).toUTCString();
+  }
 }
 
 function createStorageId() {
@@ -1085,18 +1221,18 @@ function storeMedia({ cover = null, profilePic = null, data = null, parent = nul
 // BUTTONS (COVER, PROFILE PIC, DETAILS)
 // ==================================================
 
-function buildMediaKeyboard(storageId, hasCover, hasProfilePic, shortcode = "") {
+function buildMediaKeyboard(storageId, hasCover, hasProfilePic, shortcode = "", chatId = null) {
   const keyboard = [];
   const actionRow = [];
 
   const sc = shortcode ? `:${shortcode}` : "";
 
   if (hasCover) {
-    actionRow.push({ text: "🖼️ Cover Photo", callback_data: `cov:${storageId}${sc}` });
+    actionRow.push({ text: t("btnCoverPhoto", chatId), callback_data: `cov:${storageId}${sc}` });
   }
 
   if (hasProfilePic) {
-    actionRow.push({ text: "👤 Profile Pic", callback_data: `pfp:${storageId}${sc}` });
+    actionRow.push({ text: t("btnProfilePic", chatId), callback_data: `pfp:${storageId}${sc}` });
   }
 
   if (actionRow.length > 0) {
@@ -1104,7 +1240,7 @@ function buildMediaKeyboard(storageId, hasCover, hasProfilePic, shortcode = "") 
   }
 
   keyboard.push([
-    { text: "📋 Get Details", callback_data: `det:${storageId}${sc}` }
+    { text: t("btnGetDetails", chatId), callback_data: `det:${storageId}${sc}` }
   ]);
 
   return { inline_keyboard: keyboard };
@@ -1188,7 +1324,7 @@ function formatDetails(data, parent = null, chatId = null) {
     let takenStr = takenAt;
     if (typeof takenAt === "number" || /^\d{10}$/.test(String(takenAt))) {
       try {
-        takenStr = new Date(Number(takenAt) * 1000).toUTCString();
+        takenStr = formatDate(Number(takenAt) * 1000, language);
       } catch (e) {}
     }
     lines.push(`${label("taken", language)}: ${escapeHtml(takenStr)}`);
@@ -1243,7 +1379,8 @@ async function sendMedia(chatId, media, data, parent = null) {
     storageId,
     Boolean(coverUrl),
     Boolean(profilePicUrl),
-    shortcode
+    shortcode,
+    chatId
   );
 
   const caption = t("downloadReady", chatId);
@@ -1374,7 +1511,7 @@ async function sendWelcome(chatId) {
   const welcomeKeyboard = {
     inline_keyboard: [
       [{ text: t("chooseLanguage", chatId), callback_data: "open_language" }],
-      [{ text: "🌐 Open instadrop", url: WEBSITE_URL }]
+      [{ text: t("openWebsite", chatId), url: WEBSITE_URL }]
     ]
   };
 
@@ -1460,7 +1597,7 @@ async function handleCallback(callback) {
     const language = callbackData.slice("lang:".length);
 
     if (!LANGUAGES[language]) {
-      await answerCallback(callbackId, { text: "Invalid language.", show_alert: false });
+      await answerCallback(callbackId, { text: t("invalidLanguage", chatId), show_alert: false });
       return;
     }
 
@@ -1770,7 +1907,7 @@ async function processInstagramUrl(chatId, instagramUrl) {
   if (!response.ok || (data && data.success === false) || (data && data.p === false)) {
     const errMsg = errorToText(
       data?.error || data?.message,
-      "The download could not be completed. The post might be private, deleted, or rate-limited."
+      t("downloadFailed", chatId)
     );
     await sendApiError(chatId, statusMessageId, errMsg);
     return;
@@ -1883,8 +2020,22 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
 
-      if (cmd === "language") {
-        await sendLanguageMenu(chatId);
+      if (cmd === "language" || cmd === "lang") {
+        if (arg && LANGUAGES[arg]) {
+          setLanguage(chatId, arg);
+          await telegram("sendMessage", {
+            chat_id: chatId,
+            text: t("languageChanged", chatId),
+            parse_mode: "HTML"
+          });
+        } else {
+          await sendLanguageMenu(chatId);
+        }
+        return res.status(200).json({ ok: true });
+      }
+
+      if (cmd === "help") {
+        await sendWelcome(chatId);
         return res.status(200).json({ ok: true });
       }
 

@@ -1,0 +1,866 @@
+/**
+ * Instagram Public Media & Profile API + Proxy (Cloudflare Worker)
+ * Compatible with InstaDrop Frontend + Direct JSON API
+ *
+ * SECURITY FIXES vs previous version:
+ *  1. Auth: exact hostname match (no more `startsWith`/`endsWith` bypass).
+ *  2. API key moved to `env.API_KEY` (wrangler secret) instead of hardcoded.
+ *  3. API key no longer echoed in usage/error messages or embedded in proxy URLs.
+ *  4. `/proxy` is no longer an open proxy: only Instagram CDN hosts are allowed,
+ *     redirects are re-validated, and only image/video/audio responses pass through
+ *     (prevents SSRF + HTML/XSS on the worker origin).
+ *  5. CORS is origin-scoped instead of `*` on JSON API responses.
+ *  6. Per-IP rate limiting (optional native binding + in-memory fallback).
+ *  7. Method allow-list (405 for PUT/DELETE/etc.), body size limit.
+ *  8. Security headers on the tester page + nonce-based CSP.
+ *  9. Constant-time API key comparison.
+ */
+
+const ALLOWED_FRONTEND_HOST = "instadrop.web.app";
+const ALLOWED_FRONTEND_ORIGIN = `https://${ALLOWED_FRONTEND_HOST}`;
+
+// Instagram media is served from these CDN domains only.
+const MEDIA_HOST_SUFFIXES = [".cdninstagram.com", ".fbcdn.net"];
+
+const API_RATE_LIMIT = 90;       // requests / minute / IP
+const PROXY_RATE_LIMIT = 300;    // requests / minute / IP (images are chatty)
+const RATE_WINDOW_MS = 60_000;
+const MAX_TARGET_LENGTH = 2048;
+const MAX_BODY_BYTES = 8 * 1024;
+
+const USER_AGENT =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36";
+
+// Best-effort fallback when no Cloudflare Rate Limiting binding is configured.
+const memBuckets = new Map();
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders(request) });
+    }
+
+    if (!["GET", "POST"].includes(request.method)) {
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: { ...headersToObject(corsHeaders(request)), Allow: "GET, POST, OPTIONS" },
+      });
+    }
+
+    // --- Media proxy: public, but locked to Instagram CDNs -----------------
+    if (url.pathname === "/proxy") {
+      if (!(await allowRequest(request, env, "proxy"))) return tooManyRequests(request);
+      const mediaTarget = url.searchParams.get("url");
+      if (!mediaTarget) {
+        return new Response("Missing 'url' query parameter", {
+          status: 400,
+          headers: headersToObject(corsHeaders(request)),
+        });
+      }
+      return proxyMediaRequest(mediaTarget, ctx);
+    }
+
+    // --- Tester UI (no secrets, no data access) ---------------------------
+    const acceptHeader = request.headers.get("Accept") || "";
+    const hasParams =
+      url.searchParams.get("url") ||
+      url.searchParams.get("shortcode") ||
+      url.searchParams.get("username");
+    if (!hasParams && request.method === "GET" && acceptHeader.includes("text/html")) {
+      return renderTesterPage(url.origin);
+    }
+
+    if (!(await allowRequest(request, env, "api"))) return tooManyRequests(request);
+
+    // --- Body (bounded) ----------------------------------------------------
+    let body = {};
+    if (request.method === "POST") {
+      const declared = Number(request.headers.get("content-length") || 0);
+      if (declared > MAX_BODY_BYTES) {
+        return jsonResponse({ success: false, error: "Request body too large." }, 413, request);
+      }
+      try {
+        const raw = await request.text();
+        if (raw.length > MAX_BODY_BYTES) {
+          return jsonResponse({ success: false, error: "Request body too large." }, 413, request);
+        }
+        body = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        body = {};
+      }
+    }
+
+    // --- Auth (exact frontend host OR valid key) --------------------------
+    const bodyKey = body.apiKey || body.api_key || body.key;
+    if (!isAuthorized(request, url, bodyKey, env)) {
+      return jsonResponse(
+        { success: false, error: "Unauthorized." },
+        401,
+        request
+      );
+    }
+
+    let target =
+      url.searchParams.get("url") ||
+      url.searchParams.get("shortcode") ||
+      url.searchParams.get("username");
+    if (!target && request.method === "POST") {
+      target = body.url || body.shortcode || body.username;
+    }
+
+    if (!target) {
+      return jsonResponse(
+        {
+          success: false,
+          error: "Missing 'url' or 'shortcode' parameter.",
+          usage:
+            "GET /?url=https://www.instagram.com/reel/Cxxxxxx/ with header 'x-api-key: <key>' (or 'Authorization: Bearer <key>').",
+        },
+        400,
+        request
+      );
+    }
+
+    if (typeof target !== "string" || target.length > MAX_TARGET_LENGTH) {
+      return jsonResponse({ success: false, error: "Invalid target." }, 400, request);
+    }
+
+    try {
+      const parsed = classifyTarget(target);
+
+      if (parsed.kind === "profile") {
+        const profileData = await fetchProfileData(parsed.username, url.origin);
+        if (!profileData) {
+          return jsonResponse(
+            { success: false, error: `Unable to find profile @${parsed.username}.` },
+            404,
+            request
+          );
+        }
+        return jsonResponse(profileData, 200, request);
+      }
+
+      if (parsed.kind === "post") {
+        let mediaData = await fetchViaGraphQL(parsed.shortcode);
+        if (!mediaData) mediaData = await fetchViaEmbed(parsed.shortcode);
+
+        if (!mediaData) {
+          return jsonResponse(
+            {
+              success: false,
+              error: "Unable to retrieve post data. The post might be private, deleted, or rate-limited.",
+            },
+            404,
+            request
+          );
+        }
+
+        return jsonResponse(normalizeInstagramData(mediaData, url.origin), 200, request);
+      }
+
+      return jsonResponse(
+        {
+          success: false,
+          error: "Unsupported or invalid Instagram link. Stories/Highlights require session authentication.",
+        },
+        400,
+        request
+      );
+    } catch (err) {
+      return jsonResponse({ success: false, error: "Internal server error" }, 500, request);
+    }
+  },
+};
+
+/* ------------------------------------------------------------------------- */
+/* CORS                                                                      */
+/* ------------------------------------------------------------------------- */
+
+function corsHeaders(request) {
+  const headers = new Headers({
+    Vary: "Origin",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, x-api-key, Authorization",
+  });
+
+  const origin = request.headers.get("Origin");
+  if (origin === ALLOWED_FRONTEND_ORIGIN) {
+    headers.set("Access-Control-Allow-Origin", ALLOWED_FRONTEND_ORIGIN);
+  } else if (!origin) {
+    // Non-browser clients (curl, server-side) never send Origin.
+    headers.set("Access-Control-Allow-Origin", "*");
+  }
+  // For any other Origin, no ACAO => browsers cannot read responses.
+  return headers;
+}
+
+function headersToObject(headers) {
+  const out = {};
+  headers.forEach((v, k) => (out[k] = v));
+  return out;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Authorization                                                             */
+/* ------------------------------------------------------------------------- */
+
+function isTrustedFrontend(request) {
+  for (const header of ["Origin", "Referer"]) {
+    const value = request.headers.get(header);
+    if (!value) continue;
+    try {
+      const u = new URL(value);
+      if (u.protocol === "https:" && u.hostname === ALLOWED_FRONTEND_HOST) return true;
+    } catch {
+      /* invalid URL -> not trusted */
+    }
+  }
+  return false;
+}
+
+function isAuthorized(request, url, bodyKey, env) {
+  if (isTrustedFrontend(request)) return true;
+
+  const expected = env && env.API_KEY;
+  if (!expected) return false; // fail closed until a secret is configured
+
+  const provided = getProvidedKey(request, url, bodyKey);
+  return provided ? timingSafeEqual(provided, expected) : false;
+}
+
+function getProvidedKey(request, url, bodyKey) {
+  const queryKey = url.searchParams.get("key") || url.searchParams.get("api_key");
+  if (queryKey) return queryKey;
+
+  const headerKey =
+    request.headers.get("x-api-key") ||
+    request.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
+  if (headerKey) return headerKey;
+
+  return bodyKey || null;
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Rate limiting                                                             */
+/* ------------------------------------------------------------------------- */
+
+async function allowRequest(request, env, kind) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const key = `${kind}:${ip}`;
+  const limit = kind === "proxy" ? PROXY_RATE_LIMIT : API_RATE_LIMIT;
+
+  // Preferred: native Cloudflare Rate Limiting binding.
+  if (env && env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === "function") {
+    try {
+      const { success } = await env.RATE_LIMITER.limit({ key });
+      return success;
+    } catch {
+      /* fall through to in-memory */
+    }
+  }
+
+  const now = Date.now();
+  let bucket = memBuckets.get(key);
+  if (!bucket || now - bucket.start > RATE_WINDOW_MS) {
+    bucket = { start: now, count: 0 };
+    memBuckets.set(key, bucket);
+  }
+  bucket.count += 1;
+
+  // Opportunistic cleanup so the map cannot grow forever.
+  if (memBuckets.size > 10_000) {
+    for (const [k, v] of memBuckets) {
+      if (now - v.start > RATE_WINDOW_MS) memBuckets.delete(k);
+    }
+  }
+
+  return bucket.count <= limit;
+}
+
+function tooManyRequests(request) {
+  return new Response(
+    JSON.stringify({ success: false, error: "Too many requests. Please slow down." }),
+    {
+      status: 429,
+      headers: {
+        ...headersToObject(corsHeaders(request)),
+        "Content-Type": "application/json",
+        "Retry-After": "60",
+      },
+    }
+  );
+}
+
+/* ------------------------------------------------------------------------- */
+/* Media proxy                                                               */
+/* ------------------------------------------------------------------------- */
+
+function isAllowedMediaUrl(raw) {
+  let u;
+  try {
+    u = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (u.protocol !== "https:") return false;
+  if (u.username || u.password) return false;
+  if (u.port && u.port !== "443") return false;
+
+  const host = u.hostname.toLowerCase();
+  return MEDIA_HOST_SUFFIXES.some((suffix) => host.endsWith(suffix));
+}
+
+async function fetchMediaWithValidatedRedirects(targetUrl, maxHops = 3) {
+  let current = targetUrl;
+  for (let hop = 0; hop <= maxHops; hop++) {
+    const res = await fetch(current, {
+      redirect: "manual",
+      headers: {
+        "User-Agent": USER_AGENT,
+        Accept: "*/*",
+        Referer: "https://www.instagram.com/",
+      },
+    });
+
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get("Location");
+      if (!location) return res;
+      let next;
+      try {
+        next = new URL(location, current).href;
+      } catch {
+        return null;
+      }
+      if (!isAllowedMediaUrl(next)) return null;
+      current = next;
+      continue;
+    }
+    return res;
+  }
+  return null;
+}
+
+async function proxyMediaRequest(rawUrl, ctx) {
+  const targetUrl = cleanMediaUrl(rawUrl);
+
+  if (!isAllowedMediaUrl(targetUrl)) {
+    return new Response("Blocked: media URL is not an Instagram CDN URL", {
+      status: 400,
+      headers: { "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" },
+    });
+  }
+
+  const cache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const cacheKey = new Request(targetUrl, { method: "GET" });
+
+  if (cache) {
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+  }
+
+  let res;
+  try {
+    res = await fetchMediaWithValidatedRedirects(targetUrl);
+  } catch {
+    return new Response("Proxy error", {
+      status: 502,
+      headers: { "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" },
+    });
+  }
+
+  if (!res) {
+    return new Response("Blocked: invalid redirect", {
+      status: 400,
+      headers: { "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" },
+    });
+  }
+
+  if (!res.ok) {
+    return new Response(`CDN returned status ${res.status}`, {
+      status: res.status,
+      headers: { "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" },
+    });
+  }
+
+  const contentType = (res.headers.get("Content-Type") || "").toLowerCase();
+  if (
+    !/^(image|video|audio)\//.test(contentType) &&
+    !contentType.startsWith("application/octet-stream")
+  ) {
+    return new Response("Blocked: unsupported content type", {
+      status: 415,
+      headers: { "Access-Control-Allow-Origin": "*", "X-Content-Type-Options": "nosniff" },
+    });
+  }
+
+  // Build a fresh header set; never forward cookies, CSP, CORS, etc.
+  const outHeaders = new Headers({
+    "Content-Type": contentType || "application/octet-stream",
+    "Cache-Control": "public, max-age=86400, s-maxage=86400",
+    "Access-Control-Allow-Origin": "*",
+    "Cross-Origin-Resource-Policy": "cross-origin",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Disposition": "inline",
+    "Content-Security-Policy": "default-src 'none'; img-src 'self'; media-src 'self'",
+  });
+
+  for (const h of ["Content-Length", "Content-Range", "Accept-Ranges", "ETag", "Last-Modified"]) {
+    if (res.headers.has(h)) outHeaders.set(h, res.headers.get(h));
+  }
+
+  const response = new Response(res.body, { status: 200, headers: outHeaders });
+
+  if (cache) {
+    const copy = response.clone();
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(cache.put(cacheKey, copy));
+    else cache.put(cacheKey, copy).catch(() => {});
+  }
+
+  return response;
+}
+
+/**
+ * Repairs escaped CDN URLs (signatures must be preserved exactly).
+ * NOTE: this only normalises the string; isAllowedMediaUrl() is the real guard.
+ */
+function cleanMediaUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+
+  return rawUrl
+    .replace(/\\u0026/gi, "&")
+    .replace(/\\u002F/gi, "/")
+    .replace(/\\u002526/gi, "&")
+    .replace(/\\\//g, "/")
+    .replace(/&amp;/gi, "&")
+    .replace(/\\+$/g, "")
+    .trim();
+}
+
+/* ------------------------------------------------------------------------- */
+/* Target classification                                                     */
+/* ------------------------------------------------------------------------- */
+
+function classifyTarget(input) {
+  const s = String(input || "").trim();
+  const shortcode = extractShortcode(s);
+  if (shortcode) return { kind: "post", shortcode };
+
+  if (/instagram\.com\/stories\//i.test(s)) {
+    return { kind: "unsupported_story" };
+  }
+
+  const profMatch = s.match(/instagram\.com\/([A-Za-z0-9._]{1,30})\/?(?:\?.*)?$/i);
+  if (profMatch && !/^(reel|p|reels|tv|stories|explore|accounts)$/i.test(profMatch[1])) {
+    return { kind: "profile", username: profMatch[1] };
+  }
+
+  const bareUser = s.replace(/^@/, "");
+  if (/^[A-Za-z0-9._]{1,30}$/.test(bareUser) && !s.includes("/")) {
+    return { kind: "profile", username: bareUser };
+  }
+
+  return { kind: "unknown" };
+}
+
+function extractShortcode(input) {
+  if (!input) return null;
+  const s = input.trim();
+  const match = s.match(
+    /instagram\.com\/(?:[A-Za-z0-9._]{1,30}\/)?(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/i
+  );
+  if (match) return match[1];
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  return null;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Instagram fetching                                                        */
+/* ------------------------------------------------------------------------- */
+
+async function fetchProfileData(username, origin) {
+  try {
+    const apiUrl = `https://www.instagram.com/api/v1/users/web_profile_info/?username=${encodeURIComponent(
+      username
+    )}`;
+    const res = await fetch(apiUrl, {
+      headers: {
+        "User-Agent": USER_AGENT,
+        "X-IG-App-ID": "936619743392459",
+        "X-ASBD-ID": "129477",
+        "X-Requested-With": "XMLHttpRequest",
+        Accept: "*/*",
+        Referer: `https://www.instagram.com/${encodeURIComponent(username)}/`,
+      },
+    });
+
+    if (!res.ok) return null;
+    const json = await res.json();
+    const user = json?.data?.user;
+    if (!user) return null;
+
+    const hdPic = cleanMediaUrl(user.profile_pic_url_hd || user.profile_pic_url);
+    const proxiedPic = `${origin}/proxy?url=${encodeURIComponent(hdPic)}`;
+
+    return {
+      success: true,
+      p: true,
+      type: "dp",
+      username: user.username,
+      full_name: user.full_name,
+      bio: user.biography,
+      external_url: user.external_url,
+      follower_count: user.edge_followed_by?.count ?? null,
+      following_count: user.edge_follow?.count ?? null,
+      post_count: user.edge_owner_to_timeline_media?.count ?? null,
+      is_private: user.is_private,
+      is_verified: user.is_verified,
+      image: [proxiedPic],
+      profile_pic_url: proxiedPic,
+      profile_pic_url_hd: proxiedPic,
+      raw_profile_pic_url_hd: hdPic,
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchViaGraphQL(shortcode) {
+  try {
+    const postBody = new URLSearchParams({
+      fb_api_caller_class: "RelayModern",
+      fb_api_req_friendly_name: "PolarisPostActionLoadPostQueryQuery",
+      variables: JSON.stringify({
+        shortcode,
+        fetch_tagged_user_count: null,
+        hoisted_comment_id: null,
+        hoisted_reply_id: null,
+      }),
+      doc_id: "8845758582119845",
+    });
+
+    const res = await fetch("https://www.instagram.com/graphql/query", {
+      method: "POST",
+      headers: {
+        "User-Agent": USER_AGENT,
+        "Content-Type": "application/x-www-form-urlencoded",
+        "X-IG-App-ID": "936619743392459",
+        "X-ASBD-ID": "129477",
+        "X-Requested-With": "XMLHttpRequest",
+        Accept: "*/*",
+        Referer: `https://www.instagram.com/p/${encodeURIComponent(shortcode)}/`,
+      },
+      body: postBody.toString(),
+    });
+
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json?.data?.xdt_shortcode_media || json?.data?.shortcode_media || null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchViaEmbed(shortcode) {
+  try {
+    const embedUrl = `https://www.instagram.com/p/${encodeURIComponent(shortcode)}/embed/captioned/`;
+    const res = await fetch(embedUrl, {
+      headers: {
+        "User-Agent": "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+      },
+    });
+
+    if (!res.ok) return null;
+    const html = await res.text();
+
+    let rawHtml = html;
+    if (html.includes('\\"shortcode_media\\"')) {
+      rawHtml = html.replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+    }
+
+    const marker = '"shortcode_media":';
+    const index = rawHtml.indexOf(marker);
+    if (index !== -1) {
+      const jsonStr = extractJsonObject(rawHtml, index + marker.length);
+      if (jsonStr) return JSON.parse(jsonStr);
+    }
+
+    const extraMatch = rawHtml.match(
+      /__additionalDataLoaded\s*\(\s*['"]extra['"]\s*,\s*(\{.+?\})\s*\)\s*;/s
+    );
+    if (extraMatch && extraMatch[1]) {
+      const parsed = JSON.parse(extraMatch[1]);
+      return parsed.shortcode_media || parsed.graphql?.shortcode_media || null;
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function extractJsonObject(str, startIndex) {
+  let depth = 0;
+  let inString = false;
+  let escape = false;
+  let start = -1;
+
+  for (let i = startIndex; i < str.length; i++) {
+    const char = str[i];
+    if (escape) {
+      escape = false;
+      continue;
+    }
+    if (char === "\\") {
+      escape = true;
+      continue;
+    }
+    if (char === '"') {
+      inString = !inString;
+      continue;
+    }
+    if (!inString) {
+      if (char === "{") {
+        if (depth === 0) start = i;
+        depth++;
+      } else if (char === "}") {
+        depth--;
+        if (depth === 0 && start !== -1) return str.slice(start, i + 1);
+      }
+    }
+  }
+  return null;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Response normalisation                                                    */
+/* ------------------------------------------------------------------------- */
+
+function normalizeInstagramData(media, origin) {
+  const isSidecar =
+    media.__typename === "GraphSidecar" ||
+    media.__typename === "XDTGraphSidecar" ||
+    Boolean(media.edge_sidecar_to_children?.edges?.length);
+
+  let caption = "";
+  if (media.edge_media_to_caption?.edges?.length > 0) {
+    caption = media.edge_media_to_caption.edges[0]?.node?.text || "";
+  } else if (media.caption?.text) {
+    caption = media.caption.text;
+  }
+
+  const likes =
+    media.edge_media_preview_like?.count ??
+    media.edge_liked_by?.count ??
+    media.like_count ??
+    0;
+
+  const comments =
+    media.edge_media_to_comment?.count ??
+    media.edge_media_to_parent_comment?.count ??
+    media.comment_count ??
+    0;
+
+  const views =
+    media.video_view_count ?? media.video_play_count ?? media.play_count ?? null;
+
+  let postType = "image";
+  if (isSidecar) postType = "carousel";
+  else if (media.is_video) postType = media.product_type === "clips" ? "reel" : "video";
+
+  const mediaItems = [];
+  const imageArray = [];
+  const videoArray = [];
+
+  const toProxy = (u) => (u ? `${origin}/proxy?url=${encodeURIComponent(u)}` : null);
+
+  if (isSidecar) {
+    for (const edge of media.edge_sidecar_to_children.edges) {
+      const node = edge.node;
+      const directUrl = cleanMediaUrl(node.is_video ? node.video_url : node.display_url);
+      const thumbUrl = cleanMediaUrl(node.display_url);
+      const proxiedDirect = toProxy(directUrl);
+      const proxiedThumb = toProxy(thumbUrl);
+
+      if (node.is_video) videoArray.push({ video: proxiedDirect, cover: proxiedThumb });
+      else imageArray.push(proxiedDirect);
+
+      mediaItems.push({
+        id: node.id,
+        shortcode: node.shortcode,
+        type: node.is_video ? "video" : "image",
+        url: directUrl,
+        proxy_url: proxiedDirect,
+        thumbnail_url: thumbUrl,
+        dimensions: node.dimensions || null,
+        has_audio: node.has_audio ?? null,
+      });
+    }
+  } else {
+    const directUrl = cleanMediaUrl(media.is_video ? media.video_url : media.display_url);
+    const thumbUrl = cleanMediaUrl(media.display_url);
+    const proxiedDirect = toProxy(directUrl);
+    const proxiedThumb = toProxy(thumbUrl);
+
+    if (media.is_video) videoArray.push({ video: proxiedDirect, cover: proxiedThumb });
+    else imageArray.push(proxiedDirect);
+
+    mediaItems.push({
+      id: media.id,
+      shortcode: media.shortcode,
+      type: media.is_video ? "video" : "image",
+      url: directUrl,
+      proxy_url: proxiedDirect,
+      thumbnail_url: thumbUrl,
+      dimensions: media.dimensions || null,
+      duration: media.video_duration || null,
+      has_audio: media.has_audio ?? null,
+    });
+  }
+
+  const structuredData = {
+    id: media.id,
+    shortcode: media.shortcode,
+    type: postType,
+    caption,
+    created_at: media.taken_at_timestamp || media.taken_at || null,
+    metrics: { likes, comments, views },
+    owner: {
+      id: media.owner?.id || null,
+      username: media.owner?.username || null,
+      full_name: media.owner?.full_name || null,
+      profile_pic_url: cleanMediaUrl(media.owner?.profile_pic_url),
+      is_verified: media.owner?.is_verified ?? false,
+    },
+    media_count: mediaItems.length,
+    media: mediaItems,
+  };
+
+  return {
+    success: true,
+    p: true,
+    type: postType,
+    shortcode: media.shortcode,
+    caption,
+    username: media.owner?.username || null,
+    full_name: media.owner?.full_name || null,
+    taken_at: media.taken_at_timestamp || media.taken_at || null,
+    like_count: likes,
+    comment_count: comments,
+    view_count: views,
+    play_count: views,
+    image: imageArray,
+    video: videoArray,
+    data: structuredData,
+  };
+}
+
+function jsonResponse(data, status = 200, request) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
+      "Cache-Control": "no-store",
+      ...headersToObject(corsHeaders(request)),
+    },
+  });
+}
+
+/* ------------------------------------------------------------------------- */
+/* Tester page                                                               */
+/* ------------------------------------------------------------------------- */
+
+function renderTesterPage(origin) {
+  const nonce = crypto.randomUUID().replace(/-/g, "");
+  const safeOrigin = JSON.stringify(origin).replace(/</g, "\\u003c");
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>InstaDrop Worker API</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; background: #0f172a; color: #f8fafc; }
+    .form-group { display: flex; gap: 8px; margin-bottom: 12px; }
+    input, button { padding: 10px 14px; font-size: 15px; border-radius: 8px; border: 1px solid #334155; }
+    input { background: #1e293b; color: #fff; }
+    #url { flex: 1; }
+    #key { width: 130px; text-align: center; }
+    button { background: #3b82f6; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button:hover { background: #2563eb; }
+    pre { background: #1e293b; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h2>InstaDrop Worker API Tester</h2>
+  <div class="form-group">
+    <input id="key" type="password" placeholder="API Key" autocomplete="off" />
+    <input id="url" placeholder="Paste Reel, Post, or Profile URL..." />
+    <button id="go" type="button">Fetch</button>
+  </div>
+  <p id="status"></p>
+  <pre id="output"></pre>
+  <script nonce="${nonce}">
+    const API_ORIGIN = ${safeOrigin};
+    const keyInput = document.getElementById('key');
+    const urlInput = document.getElementById('url');
+    const statusEl = document.getElementById('status');
+    const outputEl = document.getElementById('output');
+
+    keyInput.value = localStorage.getItem('ig_api_key') || '';
+
+    async function testApi() {
+      const val = urlInput.value.trim();
+      const key = keyInput.value.trim();
+
+      if (!key) { statusEl.innerText = 'Please enter your API Key.'; return; }
+      if (!val) return;
+
+      localStorage.setItem('ig_api_key', key);
+      statusEl.innerText = 'Loading...';
+      outputEl.innerText = '';
+
+      try {
+        const res = await fetch(API_ORIGIN + '/?url=' + encodeURIComponent(val), {
+          headers: { 'x-api-key': key }
+        });
+        const data = await res.json();
+        statusEl.innerText = 'HTTP ' + res.status;
+        outputEl.innerText = JSON.stringify(data, null, 2);
+      } catch (err) {
+        statusEl.innerText = 'Fetch failed: ' + err.message;
+      }
+    }
+
+    document.getElementById('go').addEventListener('click', testApi);
+    urlInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') testApi();
+    });
+  </script>
+</body>
+</html>`;
+
+  return new Response(html, {
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy":
+        `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+      "X-Frame-Options": "DENY",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+    },
+  });
+}

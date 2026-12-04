@@ -1,5 +1,115 @@
-<html>
-  <body>
-    <h1>hello world</h1>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>instadrop Telegram Bot</title>
+  <meta name="description" content="Multilingual Instagram downloader bot for Telegram supporting 12 languages, Posts, Carousels, Reels, and Profiles." />
+  <meta property="og:title" content="instadrop Telegram Bot" />
+  <meta property="og:description" content="Multilingual Instagram downloader bot for Telegram supporting 12 languages, Posts, Carousels, Reels, and Profiles." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    main {
+      max-width: 560px;
+      width: 100%;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    p {
+      color: #94a3b8;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+    .meta {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+    }
+    .label { color: #94a3b8; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #60a5fa;
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .primary:hover { background: #1d4ed8; }
+    .secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+    .secondary:hover { background: #334155; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>instadrop Telegram Bot</h1>
+    <p>Multilingual Instagram media &amp; profile downloader webhook for Telegram, supporting Posts, Carousels, Reels, and Profiles in 12 languages.</p>
+    <div class="meta">
+      <div class="row">
+        <span class="label">Webhook endpoint</span>
+        <code>/api/bot</code>
+      </div>
+      <div class="row">
+        <span class="label">Supported languages</span>
+        <span>12</span>
+      </div>
+      <div class="row">
+        <span class="label">Commands</span>
+        <code>/start · /language · /help · /privacy</code>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="primary" href="https://t.me/Instadrop_tgbot?start=start" target="_blank" rel="noopener noreferrer">Open @Instadrop_tgbot</a>
+      <a class="secondary" href="/api/bot">Check /api/bot</a>
+    </div>
+  </main>
+</body>
 </html>

@@ -58,11 +58,7 @@ const server = http.createServer(async (req, res) => {
   if (url.pathname === "/api/bot" || url.pathname === "/api/bot/") {
     enhanceResponse(res);
     try {
-      if (req.method === "POST") {
-        req.body = await readJsonBody(req);
-      } else {
-        req.body = {};
-      }
+      req.body = req.method === "POST" ? await readJsonBody(req) : {};
       await botHandler(req, res);
     } catch (error) {
       console.error("Bot handler error:", error);
@@ -90,5 +86,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`instadrop Telegram bot server listening on http://0.0.0.0:${PORT}`);
+  console.log(`Server listening on http://0.0.0.0:${PORT}`);
 });

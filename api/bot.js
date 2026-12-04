@@ -10,7 +10,7 @@
 
 const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
 const ADMIN_CHAT_ID = process.env.ADMIN_CHAT_ID;
-const API_KEY = process.env.API_KEY || "";
+const API_KEY = process.env.API_KEY || "088697";
 
 const PRIMARY_API_URL =
   process.env.API_URL ||
@@ -191,36 +191,6 @@ const TEXT = {
     es: "No se pudo completar la descarga. Es posible que la publicación sea privada, se haya eliminado o tenga un límite temporal.",
     pt: "Não foi possível concluir o download. A publicação pode ser privada, ter sido excluída ou estar temporariamente limitada.",
     fr: "Le téléchargement n'a pas pu être effectué. La publication est peut-être privée, supprimée ou temporairement limitée."
-  },
-
-  rateLimited: {
-    en: "⏳ <b>Too many requests right now.</b>\n\nPlease wait a minute and try again.",
-    ru: "⏳ <b>Слишком много запросов.</b>\n\nПодождите минуту и попробуйте снова.",
-    uz: "⏳ <b>Hozircha so‘rovlar juda ko‘p.</b>\n\nBir daqiqa kutib, qayta urinib ko‘ring.",
-    id: "⏳ <b>Terlalu banyak permintaan saat ini.</b>\n\nTunggu sebentar dan coba lagi.",
-    ar: "⏳ <b>طلبات كثيرة جدًا حاليًا.</b>\n\nيرجى الانتظار دقيقة والمحاولة مرة أخرى.",
-    uk: "⏳ <b>Забагато запитів.</b>\n\nЗачекайте хвилину та спробуйте ще раз.",
-    fa: "⏳ <b>تعداد درخواست‌ها بیش از حد مجاز است.</b>\n\nلطفاً یک دقیقه صبر کرده و دوباره تلاش کنید.",
-    tr: "⏳ <b>Şu anda çok fazla istek var.</b>\n\nLütfen bir dakika bekleyip tekrar deneyin.",
-    hi: "⏳ <b>अभी बहुत अधिक अनुरोध हो रहे हैं।</b>\n\nकृपया एक मिनट प्रतीक्षा करें और फिर से कोशिश करें।",
-    es: "⏳ <b>Demasiadas solicitudes en este momento.</b>\n\nEspera un minuto e inténtalo de nuevo.",
-    pt: "⏳ <b>Muitas solicitações no momento.</b>\n\nAguarde um minuto e tente novamente.",
-    fr: "⏳ <b>Trop de requêtes pour le moment.</b>\n\nVeuillez patienter une minute et réessayer."
-  },
-
-  storiesUnsupported: {
-    en: "ℹ️ <b>Instagram Stories and Highlights are not supported right now.</b>\n\nPlease send a link to a Post, Carousel, Reel, or Profile.",
-    ru: "ℹ️ <b>Истории и актуальное Instagram сейчас не поддерживаются.</b>\n\nОтправьте ссылку на пост, карусель, Reels или профиль.",
-    uz: "ℹ️ <b>Instagram Stories va Highlights hozircha qo‘llab-quvvatlanmaydi.</b>\n\nPost, karusel, Reels yoki profil havolasini yuboring.",
-    id: "ℹ️ <b>Instagram Stories dan Highlights saat ini belum didukung.</b>\n\nKirim tautan Postingan, Carousel, Reel, atau Profil.",
-    ar: "ℹ️ <b>قصص وأبرز لحظات Instagram غير مدعومة حاليًا.</b>\n\nأرسل رابط منشور أو منشور متعدد أو Reel أو ملف شخصي.",
-    uk: "ℹ️ <b>Історії та актуальне Instagram наразі не підтримуються.</b>\n\nНадішліть посилання на допис, карусель, Reels або профіль.",
-    fa: "ℹ️ <b>استوری‌ها و هایلایت‌های Instagram در حال حاضر پشتیبانی نمی‌شوند.</b>\n\nلطفاً لینک یک پست، کاروسل، Reel یا پروفایل ارسال کنید.",
-    tr: "ℹ️ <b>Instagram Hikayeleri ve Öne Çıkanlar şu anda desteklenmiyor.</b>\n\nLütfen bir Gönderi, Carousel, Reel veya Profil bağlantısı gönderin.",
-    hi: "ℹ️ <b>Instagram स्टोरीज़ और हाइलाइट्स अभी समर्थित नहीं हैं।</b>\n\nकृपया पोस्ट, कैरोसेल, Reel या प्रोफ़ाइल का लिंक भेजें।",
-    es: "ℹ️ <b>Las historias y destacados de Instagram no son compatibles en este momento.</b>\n\nEnvía el enlace de una publicación, carrusel, reel o perfil.",
-    pt: "ℹ️ <b>Stories e Destaques do Instagram não são suportados no momento.</b>\n\nEnvie o link de uma publicação, carrossel, reel ou perfil.",
-    fr: "ℹ️ <b>Les Stories et à la une Instagram ne sont pas prises en charge pour le moment.</b>\n\nEnvoyez le lien d'une publication, d'un carrousel, d'un Reel ou d'un profil."
   },
 
   privacyPolicy: {
@@ -948,32 +918,17 @@ function getProxyBase(data) {
   return "https://instadrop.rishu-rishad2019.workers.dev";
 }
 
-const ALLOWED_MEDIA_HOST_SUFFIXES = [".cdninstagram.com", ".fbcdn.net"];
-
-function isAllowedInstagramCdnUrl(raw) {
-  try {
-    const u = new URL(raw);
-    if (u.protocol !== "https:") return false;
-    if (u.username || u.password) return false;
-    if (u.port && u.port !== "443") return false;
-    const host = u.hostname.toLowerCase();
-    return ALLOWED_MEDIA_HOST_SUFFIXES.some((suffix) => host.endsWith(suffix));
-  } catch {
-    return false;
-  }
-}
-
 function ensureProxied(url, data) {
   if (!isValidUrl(url)) return null;
   if (url.includes("/proxy?url=")) return url;
 
-  // Worker /proxy only permits HTTPS Instagram CDN domains (.cdninstagram.com / .fbcdn.net)
-  // and is public (no API key in proxy URLs).
-  if (!isAllowedInstagramCdnUrl(url)) return url;
+  const isMetaCdn = /cdninstagram\.com|fbcdn\.net|instagram\.com/i.test(url);
+  if (!isMetaCdn && !url.includes("instagram")) return url;
 
   const base = getProxyBase(data);
   const cleanBase = base.trim().replace(/[?&]url=.*$/i, "").replace(/\/+$/, "");
-  return `${cleanBase}/proxy?url=${encodeURIComponent(url)}`;
+  const keyParam = API_KEY ? `&key=${encodeURIComponent(API_KEY)}` : "";
+  return `${cleanBase}/proxy?url=${encodeURIComponent(url)}${keyParam}`;
 }
 
 
@@ -1408,26 +1363,23 @@ function formatDetails(data, parent = null, chatId = null) {
 async function sendMedia(chatId, media, data, parent = null) {
   if (!media || !isValidUrl(media.url)) return;
 
-  const isProfile = getResponseType(data) === "dp";
-  const coverUrl = isProfile ? null : (media.cover || getCoverUrl(data));
-  const profilePicUrl = isProfile ? null : getProfilePicUrl(data);
-  const recoveryToken = isProfile
-    ? (data?.username ? `@${String(data.username).replace(/^@/, "")}` : "")
-    : (data?.shortcode || data?.data?.shortcode || "");
+  const coverUrl = media.cover || getCoverUrl(data);
+  const profilePicUrl = getProfilePicUrl(data);
+  const shortcode = data?.shortcode || data?.data?.shortcode || "";
 
   const storageId = storeMedia({
     cover: coverUrl,
     profilePic: profilePicUrl,
     data,
     parent,
-    kind: isProfile ? "profile" : "media"
+    kind: "media"
   });
 
   const keyboard = buildMediaKeyboard(
     storageId,
     Boolean(coverUrl),
     Boolean(profilePicUrl),
-    recoveryToken,
+    shortcode,
     chatId
   );
 
@@ -1688,16 +1640,14 @@ async function handleCallback(callback) {
     // Auto-recover on Vercel cold starts
     if (!stored?.cover && shortcode) {
       try {
-        const fallbackUrl = buildRecoveryUrl(shortcode);
+        const fallbackUrl = `https://www.instagram.com/p/${shortcode}/`;
         const res = await fetchApiWithFallback(fallbackUrl);
-        if (res.ok) {
-          const refetched = await res.json();
-          if (refetched?.success !== false) {
-            const freshCover = getCoverUrl(refetched);
-            if (freshCover) {
-              stored = { ...(stored || {}), cover: freshCover, data: refetched };
-              mediaStorage.set(storageId, stored);
-            }
+        const refetched = await res.json();
+        if (refetched?.success !== false) {
+          const freshCover = getCoverUrl(refetched);
+          if (freshCover) {
+            stored = { ...(stored || {}), cover: freshCover, data: refetched };
+            mediaStorage.set(storageId, stored);
           }
         }
       } catch (e) {
@@ -1739,16 +1689,14 @@ async function handleCallback(callback) {
     // Auto-recover on Vercel cold starts
     if (!stored?.profilePic && shortcode) {
       try {
-        const fallbackUrl = buildRecoveryUrl(shortcode);
+        const fallbackUrl = `https://www.instagram.com/p/${shortcode}/`;
         const res = await fetchApiWithFallback(fallbackUrl);
-        if (res.ok) {
-          const refetched = await res.json();
-          if (refetched?.success !== false) {
-            const freshPic = getProfilePicUrl(refetched);
-            if (freshPic) {
-              stored = { ...(stored || {}), profilePic: freshPic, data: refetched };
-              mediaStorage.set(storageId, stored);
-            }
+        const refetched = await res.json();
+        if (refetched?.success !== false) {
+          const freshPic = getProfilePicUrl(refetched);
+          if (freshPic) {
+            stored = { ...(stored || {}), profilePic: freshPic, data: refetched };
+            mediaStorage.set(storageId, stored);
           }
         }
       } catch (e) {
@@ -1790,14 +1738,12 @@ async function handleCallback(callback) {
     // Auto-recover on Vercel cold starts
     if (!stored?.data && shortcode) {
       try {
-        const fallbackUrl = buildRecoveryUrl(shortcode);
+        const fallbackUrl = `https://www.instagram.com/p/${shortcode}/`;
         const res = await fetchApiWithFallback(fallbackUrl);
-        if (res.ok) {
-          const refetched = await res.json();
-          if (refetched?.success !== false) {
-            stored = { ...(stored || {}), data: refetched };
-            mediaStorage.set(storageId, stored);
-          }
+        const refetched = await res.json();
+        if (refetched?.success !== false) {
+          stored = { ...(stored || {}), data: refetched };
+          mediaStorage.set(storageId, stored);
         }
       } catch (e) {
         console.error("Details cold-start recovery failed:", e.message);
@@ -1845,17 +1791,13 @@ async function deleteStatusMessage(chatId, messageId) {
 // API FETCH (WORKER PROXY & DIRECT JSON)
 // ==================================================
 
-function buildRecoveryUrl(token) {
-  if (token.startsWith("@")) {
-    return `https://www.instagram.com/${encodeURIComponent(token.slice(1))}/`;
-  }
-  return `https://www.instagram.com/p/${encodeURIComponent(token)}/`;
-}
-
-function buildWorkerUrl(baseUrl, instagramUrl) {
+function buildWorkerUrl(baseUrl, instagramUrl, key) {
   const cleanBase = baseUrl.trim().replace(/[?&]url=.*$/i, "");
   const u = new URL(cleanBase);
   u.searchParams.set("url", instagramUrl);
+  if (key) {
+    u.searchParams.set("key", key);
+  }
   return u.toString();
 }
 
@@ -1872,14 +1814,14 @@ async function fetchApiWithFallback(instagramUrl) {
 
   for (const base of bases) {
     try {
-      const targetEndpoint = buildWorkerUrl(base, instagramUrl);
+      const targetEndpoint = buildWorkerUrl(base, instagramUrl, API_KEY);
       const r = await fetch(targetEndpoint, {
         method: "GET",
         headers,
         signal: AbortSignal.timeout(60000)
       });
 
-      if (r.status === 429 || r.status >= 500) {
+      if (r.status >= 500) {
         lastResponse = r;
         lastError = new Error(`API ${r.status} from ${base}`);
         continue;
@@ -1945,27 +1887,11 @@ async function processInstagramUrl(chatId, instagramUrl) {
     console.error("Status message failed:", error.message);
   }
 
-  if (/instagram\.com\/stories\//i.test(instagramUrl)) {
-    await sendPlain(chatId, statusMessageId, "storiesUnsupported");
-    return;
-  }
-
   let response;
   try {
     response = await fetchApiWithFallback(instagramUrl);
   } catch (error) {
     console.error("API request failed:", error.message);
-    await sendPlain(chatId, statusMessageId, "serviceUnreachable");
-    return;
-  }
-
-  if (response.status === 429) {
-    await sendPlain(chatId, statusMessageId, "rateLimited");
-    return;
-  }
-
-  if (response.status === 401) {
-    console.error("API unauthorized (401) — ensure API_KEY matches the worker env.API_KEY secret");
     await sendPlain(chatId, statusMessageId, "serviceUnreachable");
     return;
   }
@@ -1979,12 +1905,10 @@ async function processInstagramUrl(chatId, instagramUrl) {
   }
 
   if (!response.ok || (data && data.success === false) || (data && data.p === false)) {
-    const rawErr = errorToText(data?.error || data?.message, "");
-    if (/stories\/highlights/i.test(rawErr)) {
-      await sendPlain(chatId, statusMessageId, "storiesUnsupported");
-      return;
-    }
-    const errMsg = rawErr || t("downloadFailed", chatId);
+    const errMsg = errorToText(
+      data?.error || data?.message,
+      t("downloadFailed", chatId)
+    );
     await sendApiError(chatId, statusMessageId, errMsg);
     return;
   }
